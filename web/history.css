@@ -56,6 +56,10 @@
 .case-body ul{padding-left:17px;margin:10px 0 18px}
 .case-body li+li{margin-top:7px}
 .story-link{font-weight:700}
+.compare{display:block;padding:12px 16px;border:1px solid #b5dcd6;border-radius:9px;background:#edf8f7;margin-top:16px;color:#00594d;font-weight:700;font-size:.91rem;text-decoration:none}
+.compare:hover{border-color:var(--sea)}
+.compare:hover span{text-decoration:underline}
+.compare span{display:block;font-weight:440;color:var(--ink);margin-top:5px}
 .archive-notes p{max-width:98ch}
 @media(max-width:890px){
  .history-lead,.case-body{grid-template-columns:1fr}

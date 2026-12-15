@@ -708,6 +708,35 @@
       "milestone": "Service restarted"
     },
     {
+      "id": "metro-vancouver-2001",
+      "name": "Metro Vancouver buses",
+      "category": "Transit",
+      "place": "Greater Vancouver, British Columbia",
+      "start": "2001-04-01",
+      "end": "2001-08-01",
+      "label": "Coast Mountain bus strike",
+      "title": "Buses stopped for 123 days. SkyTrain and West Coast Express kept running.",
+      "disruption": "On April 1, Coast Mountain bus drivers walked out. A labour board ruling allowed SkyTrain and West Coast Express to continue, leaving riders who depended on a bus connection to find another way to the station.",
+      "return": "On August 1, B.C. passed legislation requiring a return to work. TransLink gave riders three fare-free days as service came back.",
+      "outcome": "TransLink records an 8.5% wage increase over three years and a $1,000 signing bonus for union members.",
+      "takeaway": "Riders saw one transit system, but Coast Mountain operated the buses. The shutdown lasted four months even as trains continued to run.",
+      "sources": [
+        [
+          "TransLink · The 123-day strike and settlement (PDF, pp. 39–40)",
+          "https://www.translink.ca/-/media/translink/documents/about-translink/corporate-reports/history/translink_history_nov_2008.pdf#page=43"
+        ],
+        [
+          "B.C. Laws · Greater Vancouver Transit Services Settlement Act",
+          "https://www.bclaws.gov.bc.ca/civix/document/id/lc/psl/01025_pit"
+        ],
+        [
+          "Global News · Footage from the 2001 strike",
+          "https://globalnews.ca/video/6196668/a-brief-history-of-the-2001-vancouver-bus-strike"
+        ]
+      ],
+      "milestone": "B.C. ordered a return to work"
+    },
+    {
       "id": "air-canada-1998",
       "name": "Air Canada",
       "category": "Flights",
@@ -827,5 +856,34 @@
       "return": "After police charged a demonstration on June 21, two people died. The general strike formally ended at 11 am on June 26, six weeks after it began.",
       "milestone": "Strike formally ended"
     }
-  ]
+  ],
+  "related": {
+    "metro-vancouver-2001": "metro-vancouver-2024",
+    "metro-vancouver-2024": "metro-vancouver-2001",
+    "canada-post-2025": "canada-post-2024",
+    "canada-post-2024": "canada-post-2025",
+    "canada-post-2018": "canada-post-2011",
+    "canada-post-2011": "canada-post-2018",
+    "canada-post-1981": "canada-post-2011",
+    "westjet-2024": "air-canada-2025",
+    "air-canada-2025": "air-canada-1998",
+    "air-canada-1998": "air-canada-2025",
+    "porter-fbo-2013": "westjet-2024",
+    "fraser-valley-2023": "ottawa-oc-transpo-2008",
+    "ottawa-oc-transpo-2008": "fraser-valley-2023",
+    "montreal-stm-2025": "toronto-ttc-2008",
+    "toronto-ttc-2008": "montreal-stm-2025",
+    "halifax-transit-2012": "metro-vancouver-2024",
+    "bc-teachers-2014": "alberta-teachers-2025",
+    "alberta-teachers-2025": "bc-teachers-2014",
+    "ontario-education-2022": "alberta-teachers-2025",
+    "psac-2023": "canada-post-2024",
+    "toronto-garbage-2009": "psac-2023",
+    "st-lawrence-seaway-2023": "bc-ports-2023",
+    "bc-ports-2023": "st-lawrence-seaway-2023",
+    "cn-rail-2019": "railways-1950",
+    "railways-1950": "via-rail-2009",
+    "via-rail-2009": "cn-rail-2019",
+    "winnipeg-1919": "railways-1950"
+  }
 }

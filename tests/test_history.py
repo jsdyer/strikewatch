@@ -43,3 +43,10 @@ class History(unittest.TestCase):
         row['chart']['counts'][0]+=1
         with self.assertRaises(ValueError):
             validate(self.data)
+
+    def test_related_case(self):
+        html,_=render_history(self.data,link,BASE)
+        self.assertIn('class="compare" href="#metro-vancouver-2001"',html)
+        self.data['related']['westjet-2024']='missing'
+        with self.assertRaises(ValueError):
+            render_history(self.data,link,BASE)

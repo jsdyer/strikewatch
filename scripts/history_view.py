@@ -89,7 +89,7 @@ def examples(by_id, link):
     </div>'''
 
 
-def story(row, link):
+def story(row, link, related):
     slug = row['id']
     route = {
         'Canada Post':('Canada Post','canada-post'),
@@ -98,6 +98,10 @@ def story(row, link):
         'Federal public service':('Federal workers','federal-public-service'),
     }.get(row['name'])
     current = f'<a href="../{route[1]}/">{route[0]} today →</a>' if route else ''
+    follow = ''
+    if related:
+        follow = (f'<a class="compare" href="#{related["id"]}">Compare with {esc(related["name"])} '
+                  f'({related["start"][:4]}) →<span>{esc(related["title"])}</span></a>')
     ref = ''.join(f'<li>{link(label, url)}</li>' for label, url in row['sources'])
     x = {k: esc(row[k]) for k in FIELDS}
     return f'''<details class="past-case" id="{slug}" data-category="{x['category']}">
@@ -113,6 +117,7 @@ def story(row, link):
             <dt>{x['milestone']} {fmt(row['end'])}</dt><dd>{x['return']}</dd>
             <dt>What changed</dt><dd>{x['outcome']}</dd>
           </dl>
+          {follow}
         </div>
         <aside><p class="lesson">{x['takeaway']}</p>
           <h3>Sources</h3><ul>{ref}</ul>
@@ -129,6 +134,10 @@ def render_history(archive, link, base):
                     for name in sorted(categories))
     n = len(rows)
     by_id = {r['id']:r for r in rows}
+    related = archive.get('related', {})
+    for origin, target in related.items():
+        if origin not in by_id or target not in by_id or target == origin:
+            raise ValueError('Broken case comparison for ' + origin)
     for key in ('westjet-2024','fraser-valley-2023','canada-post-2024'):
         if key not in by_id:
             raise ValueError('Update featured cases when removing ' + key)
@@ -149,7 +158,7 @@ def render_history(archive, link, base):
         <button type="button" class="plain" id="past-reset">Clear filters</button></div>
       </div>
       <p id="past-empty" hidden>No cases match. Try a broader search or clear the filters.</p>
-      <div id="past-list">{''.join(story(r, link) for r in rows)}</div>
+      <div id="past-list">{''.join(story(r, link, by_id.get(related.get(r['id']))) for r in rows)}</div>
       <div class="between"><a href="#archive">Back to the list ↑</a><a href="../">Current strike watch →</a></div>
     </section>
     <section class="card archive-notes"><h2>How we chose these cases</h2>
