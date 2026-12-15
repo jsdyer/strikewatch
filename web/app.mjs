@@ -50,10 +50,17 @@ function guard(){
   }
   if(needsReview()&&banner.dataset.state!=='review'){
     banner.dataset.state='review';
-    banner.querySelector('.priority').textContent='Review needed';
+    banner.querySelector('.priority').textContent='Check for changes';
     banner.querySelector('h2').textContent='Check the latest Porter flight information';
     banner.querySelector('p').textContent='This dated notice cannot confirm what happened next. Check your booking and the airline directly.';
     id('porter-check').prepend('Older update. ');
+    const row=id('porter');
+    if(row){
+      row.querySelector('.badge').textContent='Earlier notice';
+      row.querySelector('.itemhead').textContent='The December 14 notice named December 17 as the earliest possible start. Check for changes.';
+      row.querySelector('.impact').textContent='Earlier notice · Recheck flights';
+      row.querySelector('.case-summary').textContent='The earlier notice alone cannot confirm the current status of your flight.';
+    }
   }
 }
 guard();
@@ -66,6 +73,7 @@ if(id('dates')){
     const result=trip(id('out').value,id('back').value,dateKey(new Date(banner.dataset.porterstamp)),needsReview());
     const rows=id('trip');
     rows.replaceChildren();
+    if(id('back').validity.badInput){rows.textContent='Finish entering the return date, or clear it for a one-way trip.';return}
     if(result.error){rows.textContent=result.error;return}
     for(const leg of result.legs){
       const row=node('div');

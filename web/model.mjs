@@ -16,7 +16,7 @@ export function trip(out,back,boundary,review=false){
       before:'Before the earliest reported strike time. Check your flight in case the airline changes its schedule early.',
       same:'On the day action could start. Compare the departure and any connections with the local times below. Check flight status now.',
       after:'After the earliest possible start. The notice gives no end date. Check for a deal and verify this flight separately.',
-      review:'The original notice cannot establish the status of this flight. Check the airline for the latest schedule and booking options.'
+      review:(value<boundary?'Before the original December 17 window. ':value===boundary?'On the day the notice identified, December 17. ':'After the original December 17 threshold. ')+'Check for a new agreement and confirm this flight with the airline.'
     }[stage]};
   })};
 }

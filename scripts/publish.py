@@ -42,8 +42,8 @@ def link(label,url,css=''):
 def local(k):
     return './'+PAGES[k][0]+'/' if k in PAGES else '#'+k
 
-def options(values):
-    return ''.join(f'<option value="{e(k)}">{e(v)}</option>' for k,v in values)
+def options(values, selected=None):
+    return ''.join(f'<option value="{e(k)}"{" selected" if k==selected else ""}>{e(v)}</option>' for k,v in values)
 
 def source_list(r):
     rows=[]
@@ -54,7 +54,7 @@ def source_list(r):
 def field(r,full=False):
     k=r['id']
     extra=f'<a class="more" href="{local(k)}">Full update →</a>' if k in PAGES and not full else ''
-    info=f'''<p>{e(r["summary"])}</p><p class="action">{e(r["advice"])}</p>
+    info=f'''<p class="case-summary">{e(r["summary"])}</p><p class="action">{e(r["advice"])}</p>
     <div class="row">{link(*r["link"],"more")}{extra}</div>'''
     if full:
         return f'''<section class="card entry" id="{k}"><div class="row"><span class="badge {r['kind']}">{e(r['stage'])}</span><span>{e(r['unit'])}</span></div>
@@ -64,7 +64,7 @@ def field(r,full=False):
       <summary><span class="who">{e(title)}<small>{e(r["region"])}</small></span>
       <span class="what"><span class="badge {r["kind"]}">{e(r["stage"])}</span><span class="itemhead">{e(r["headline"])}</span></span>
       <span class="toggle" aria-hidden="true"></span></summary>
-      <div class="inside"><p class="label">{e(r["unit"])}</p><p><strong>{e(r["impact"])}</strong></p>{info}
+      <div class="inside"><p class="label">{e(r["unit"])}</p><p class="impact"><strong>{e(r["impact"])}</strong></p>{info}
       <details class="evidence"><summary>Dates and sources</summary>{source_list(r)}</details><a class="small" href="#{k}">Link to this update</a></div>
     </details>'''
 
@@ -106,15 +106,20 @@ def situation(data,status,now):
             'This dated update needs a fresh review. Check Porter before relying on it.')
     if state=='notice' and fresh:
         return 'notice', 'Automated check found the notice on the union page on '+instant(checked)+'.'
-    return 'unavailable','The automated check could not confirm the current union notice. Check the airline for changes.'
+    return 'unavailable','The hourly check couldn’t read the union notice. See the dated sources below.'
 
 def spotlight(data,status,now,detail=False):
     state,msg=situation(data,status,now)
     item=next(r for r in data['records'] if r['id']=='porter')
+    fresh=next((h for h in sorted(status.get('headlines',[]),key=lambda r:r['publishedAt'],reverse=True)
+        if h['topic']=='porter' and stamp(h['publishedAt'])>stamp(data['reviewedAt'])),None)
+    report=''
+    if fresh:
+        report=f'<p class="checked"><strong>New since our review</strong> · {e(fresh["source"])} · {instant(fresh["publishedAt"])}<br>{link(fresh["title"],fresh["url"])}</p>'
     if state=='review':
-        badge='Review needed'
+        badge='Check for changes'
         heading='Check the latest Porter flight information'
-        words='The December 14 pilot notice identified December 17 around 7 pm Eastern as the earliest possible start. This record cannot confirm what happened next.'
+        words='The December 14 pilot notice identified December 17 around 7 pm Eastern as the earliest possible start. Check for a new agreement or flight changes before using those dates.'
     else:
         badge='Major potential impact'
         heading='Porter pilots could strike as early as December 17'
@@ -123,7 +128,7 @@ def spotlight(data,status,now,detail=False):
     more=f'<a href="{"#timeline" if detail else "./porter-airlines/"}">{"Timeline and sources" if detail else "Full Porter update"} →</a>'
     return f'''<section class="spotlight" data-porterstamp="{data['porterStart']}" data-review="{data['reviewedAt']}" data-state="{state}">
       <div class="topline"><span class="priority">{badge}</span> <span>Porter Airlines · Pilot notice</span></div>
-      <h2>{heading}</h2><p>{words}</p>
+      <h2>{heading}</h2><p>{words}</p>{report}
       <div class="row actions">{action}{link(*item['link'])}{more}</div>
       <details><summary>Why this matters for Christmas travel</summary>
       <p>A pilot walkout could interrupt many flights during a busy week when replacement seats are hard to find. Connections and the journey home matter, even if you leave earlier. This is our assessment of the possible impact. The notice cannot tell you whether your flight is cancelled.</p></details>
@@ -137,9 +142,9 @@ def dates(data):
       <div class="controls"><label>Departure<input type="date" id="out" value="2026-12-16" required></label>
       <label>Return (optional)<input type="date" id="back" value="2026-12-20"></label></div>
       <div class="answers" id="trip" role="status" aria-live="polite"></div>
-      <h3>What time is that at my airport?</h3><div class="airport"><label>Canadian airport<select id="airport">{options([(k,v+' · '+k[1:]) for k,v,t in data['airports']])}</select></label>
+      <h3>What time is that near me?</h3><div class="airport"><label>Canadian airport<select id="airport">{options([(k,v+' · '+k[1:]) for k,v,t in data['airports']], 'CYYZ')}</select></label>
       <p class="local" id="local" aria-live="polite"></p></div>
-      <p class="small">December 17 local times, based on the reported 7 pm Eastern threshold (midnight UTC on December 18). Vancouver uses <a href="https://archive.news.gov.bc.ca/releases/news_releases_2024-2028/2026AG0013-000209.htm">BC’s year-round time</a>. These are approximate equivalents, not flight-specific cutoffs.</p>
+      <p class="small">Choose a nearby airport to see the time, whether or not Porter flies there. The <a href="https://nrc.canada.ca/en/node/1325">December 17 local times</a> use the reported 7 pm Eastern threshold (midnight UTC on December 18). Vancouver uses <a href="https://archive.news.gov.bc.ca/releases/news_releases_2024-2028/2026AG0013-000209.htm">BC’s year-round time</a>. Check your own flight with the airline.</p>
       <div class="row" id="pipes"></div>
       <details><summary>Show all local times</summary><dl class="times">{''.join(f'<div><dt>{e(v)}</dt><dd>{t}</dd></div>' for k,v,t in data['airports'])}</dl></details>
       </section>'''
@@ -295,12 +300,19 @@ def exports(stage,data,status,by):
         if len(d)>10:add(it,'pubDate',format_datetime(stamp(d)))
     ET.ElementTree(feed).write(stage/'updates.xml',encoding='utf-8',xml_declaration=True)
 
+def dated_case(record,now):
+    deadline=record.get('recheckAfter')
+    if not deadline or now.astimezone(EASTERN).date()<=date.fromisoformat(deadline):
+        return record
+    return dict(record,stage='Earlier update',headline=f'The {day(deadline)} date has passed. Check for a newer announcement.',
+                impact='Current service needs confirmation',summary='At the time of the announcement · '+record['summary'])
+
 def publish(stage,template,tool,render):
     def read(file):return json.loads((stage/'data'/(file+'.json')).read_text())
     data,table,status=map(read,('watch','calendar','status'))
     verify(data)
     now=datetime.now(timezone.utc)
-    by={r['id']:r for r in data['records']}
+    by={r['id']:dated_case(r,now) for r in data['records']}
     if situation(data,status,now)[0]=='review':
         by['porter']=dict(by['porter'],headline='The December 14 notice named December 17 as the earliest possible start. Check for changes.',
             stage='Check for updates',impact='Earlier notice · Recheck flights',

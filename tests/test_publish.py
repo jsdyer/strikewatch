@@ -5,7 +5,7 @@ from pathlib import Path
 import shutil
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from build import ROOT,build
-from publish import situation,BASE,PAGES
+from publish import situation,BASE,PAGES,spotlight,dated_case,tribunal
 class Publication(unittest.TestCase):
     def test_live_review_safeguards(self):
         d={'reviewedAt':'2026-12-15T07:34:00Z','porterStart':'2026-12-18T00:00:00Z'}
@@ -43,3 +43,28 @@ class Publication(unittest.TestCase):
             self.assertEqual(len(names),len(urls))
             self.assertIn('A &lt;new&gt; &amp; growing union',(out/'index.html').read_text())
             self.assertGreater(len(ET.parse(out/'updates.xml').findall('channel/item')),0)
+
+    def test_new_porter_reporting_takes_priority(self):
+        watch=json.loads((ROOT/'web/data/watch.json').read_text())
+        now=datetime(2026,12,15,10,tzinfo=timezone.utc)
+        watch['reviewedAt']='2026-12-15T07:00:00Z'
+        sample={'topic':'porter','title':'New report & response','source':'Test feed',
+                'publishedAt':'2026-12-15T09:00:00Z','url':'https://example.org/new'}
+        html=spotlight(watch,{'headlines':[sample]},now)
+        self.assertIn('New since our review',html)
+        self.assertIn('New report &amp; response',html)
+        self.assertNotIn('could strike as early',html)
+        sample['publishedAt']='2026-12-14T09:00:00Z'
+        self.assertNotIn('New since our review',spotlight(watch,{'headlines':[sample]},now))
+
+    def test_local_deadlines(self):
+        case={'recheckAfter':'2026-12-16','summary':'Vote','stage':'Announced'}
+        self.assertEqual(dated_case(case,datetime(2026,12,17,3,tzinfo=timezone.utc)),case)
+        self.assertEqual(dated_case(case,datetime(2026,12,17,5,tzinfo=timezone.utc))['stage'],'Earlier update')
+        t={'state':'unavailable','asOf':'2026-12-15T06:00:00Z','notices':[
+           {'case':'1509382','organization':'Montréal','url':'https://example.org/',
+            'start':'2026-12-16','end':'2027-01-08','startAt':'2026-12-16T05:01:00Z','endAt':'2027-01-08T05:00:00Z'}]}
+        html=tribunal({'quebec':t})
+        self.assertIn('Latest check failed',html)
+        self.assertIn('12:01 AM',html)
+        self.assertIn('Jan 8, 2027 at 12:00 AM',html)

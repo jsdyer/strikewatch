@@ -42,6 +42,10 @@ def check():
             p.fill('#back','2026-12-15')
             assert 'on or after' in p.inner_text('#trip')
             p.fill('#back','2026-12-17')
+            assert p.locator('#airport option').count()>=32
+            for code,localtime in [('CYVR','5 pm'),('CYEG','5 pm'),('CYYT','8:30 pm'),('CYXE','6 pm'),('CYFB','7 pm')]:
+                p.select_option('#airport',code)
+                assert localtime in p.inner_text('#local')
             p.select_option('#airport','CYHZ');assert '8 pm' in p.inner_text('#local')
             assert 'CYHZ' in p.locator('#pipes a').first.get_attribute('href')
             clean()
