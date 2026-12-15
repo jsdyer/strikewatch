@@ -1,0 +1,103 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Strike Watch Canada · share artwork</title>
+<style>
+:root{--navy:#0b2942;--deep:#0d354e;--mint:#8be7cc;--yellow:#ffe38d;--white:#fcfbf3}
+*{box-sizing:border-box}
+body{padding:0;margin:0;width:1200px;height:630px;color:var(--white);font-family:Inter,Arial,sans-serif;background:var(--navy)}
+main{position:relative;width:100%;height:100%;isolation:isolate;background:radial-gradient(ellipse 590px 560px at 78% 49%,#11465d,transparent)}
+svg{display:block}#art{position:absolute;inset:0;z-index:-1}
+header{position:absolute;top:61px;left:67px;display:flex;align-items:center;gap:14px}
+b{font-size:38px;letter-spacing:-1.9px;font-weight:700}b span,.hl{color:var(--mint)}
+.category{font-size:21px;color:var(--yellow);letter-spacing:3px;font-weight:700;display:flex;align-items:center;gap:17px}
+.category:before{content:'';width:51px;height:4px;border-radius:2px;background:currentColor}
+section{position:absolute;left:70px;top:184px}
+h1{font-weight:700;letter-spacing:-.043em;line-height:1.02;margin:21px 0 0 -5px;font-size:104px}
+#porter h1{font-size:90px;margin-top:23px;line-height:1.08}
+h1 span{display:block;white-space:nowrap;width:fit-content}
+p{position:absolute;left:70px;bottom:73px;font-size:36px;letter-spacing:-1.1px;font-weight:500;margin:0;width:fit-content}
+#porter .all,#all .porter{display:none}
+</style>
+<main>
+<header>
+<svg width="50" height="50" viewBox="0 0 56 56" aria-hidden="true">
+  <path fill="#8be7cc" d="M27 53v-9L10 46l3-7L1 26l8 1 2-8 10 9-4-19 6 4 5-11 5 11 6-4-4 19 10-9 2 8 8-1-12 13 3 7-17-2v9Z"/>
+</svg><b>coolcode<span>.ca</span></b>
+</header>
+<section class="all">
+<div class="category">SERVICE ALERTS</div>
+<h1><span>Strike Watch</span><span class="hl">Canada</span></h1>
+</section>
+<section class="porter">
+<div class="category">STRIKE WATCH CANADA</div>
+<h1><span>Porter Airlines</span><span class="hl">strike updates</span></h1>
+</section>
+<p class="all">Flights, mail, transit &amp; more</p>
+<p class="porter">Check your travel dates</p>
+<svg id="art" width="1200" height="630" viewBox="0 0 1200 630" aria-hidden="true">
+<defs>
+  <radialGradient id="dial" cx="38%" cy="25%" r="80%">
+    <stop stop-color="#174d61"/><stop offset="1" stop-color="#0e344d"/>
+  </radialGradient>
+  <linearGradient id="metal" x2=".6" y2="1">
+    <stop stop-color="#b5f5df"/><stop offset="1" stop-color="#78ddc4"/>
+  </linearGradient>
+  <linearGradient id="wing" x2="0" y2="1">
+    <stop stop-color="#fcfbf3"/><stop offset="1" stop-color="#d9eee3"/>
+  </linearGradient>
+</defs>
+<g transform="translate(930,316)" stroke-linecap="round" fill="none">
+  <circle r="224" stroke="#4e8390" stroke-width="1.6" opacity=".53"/>
+  <circle r="185" fill="url(#dial)" stroke="#3e7280" stroke-width="2"/>
+  <circle r="148" stroke="#4c8791" stroke-width="1.6" opacity=".4"/>
+  <g id="ticks"></g>
+  <g stroke-width="8">
+    <circle r="224" stroke="#8be7cc" stroke-dasharray="302 1200" transform="rotate(-131)" />
+    <circle r="224" stroke="#ffe38d" stroke-dasharray="126 1300" transform="rotate(-39)" />
+    <circle r="224" stroke="#87ddcb" stroke-dasharray="140 1300" transform="rotate(87)" />
+  </g>
+  <circle cy="-224" r="8" fill="#0b2942" stroke="#8be7cc" stroke-width="5" transform="rotate(-41)"/>
+  <circle cy="-224" r="9" fill="#ffe38d" stroke="#0b2942" stroke-width="5" transform="rotate(83)"/>
+  <circle cy="-224" r="7" fill="#8be7cc" transform="rotate(140)"/>
+  <g class="all">
+    <g transform="rotate(0)">
+      <rect x="-17" y="-126" width="34" height="42" rx="17" fill="#ffe38d"/>
+      <path d="M-35 87a35 35 0 0 0 70 0" fill="#ffe38d"/>
+      <path d="M-76 -25a76 76 0 0 1 152 0C76 12 82 28 104 52Q116 72 91 72H-91Q-116 72-104 52C-82 28-76 12-76-25Z" fill="url(#metal)"/>
+      <path d="M0-55V-7L31 12" stroke="#0b2942" stroke-width="13" stroke-linejoin="round"/>
+      <circle cy="-7" r="10" fill="#0b2942"/>
+      <g stroke="#ffe38d" stroke-width="10">
+        <path d="M-86-88Q-110-63-110-32M86-88Q110-63 110-32"/>
+        <path d="M-106-110Q-139-78-140-32M106-110Q139-78 140-32"/>
+      </g>
+    </g>
+  </g>
+  <g class="porter">
+     <g opacity=".25" stroke="#83c8c0" stroke-width="2">
+       <path d="M-143 0H143M0-143V143" stroke-dasharray="3 10"/>
+       <circle r="80"/>
+     </g>
+     <path d="M-150 66C-156 105-122 155-64 140C-38 133-46 105-68 108C-93 112-92 140-71 155C-24 187 69 166 121 87" stroke="#78c7c3" opacity=".65" stroke-dasharray="5 11" stroke-width="3"/>
+     <g transform="rotate(38) translate(0 -9)">
+       <path d="M-15-90Q-14-133 0-146Q14-133 15-90L16-40L126 28Q134 34 134 43V54L16 22L13 89L51 113L52 129L0 117L-52 129L-51 113L-13 89L-16 22L-134 54V43Q-134 34-126 28L-16-40Z" fill="url(#wing)" stroke="#0b2942" stroke-width="5" stroke-linejoin="round"/>
+       <path d="M-15 21L-125 50L-120 38L-15 6ZM15 21L125 50L120 38L15 6Z" fill="#8be7cc"/>
+       <path d="M-9-104Q0-111 9-104L10-97Q0-102-10-97Z" fill="#0b2942"/>
+       <path d="M0 76V117M0 117L-51 129L-51 114L-11 96L0 80L11 96L51 114L51 129L0 117Z" fill="#ffe38d"/>
+       <path d="M0 77V118" stroke="#0b2942" stroke-width="4.5"/>
+     </g>
+  </g>
+</g>
+</svg>
+</main>
+<script>
+document.body.id=location.hash==='#porter'?'porter':'all';
+for(let i=0;i<60;i++){
+ const major=i%5===0;
+ const tick=document.createElementNS('http://www.w3.org/2000/svg','path');
+ tick.setAttribute('transform','rotate('+6*i+')');
+ tick.setAttribute('d','M0-208v'+(major?16:8));
+ tick.setAttribute('stroke',major?'#98d7cf':'#578b94');
+ tick.setAttribute('stroke-width',major?4:2);
+ document.getElementById('ticks').append(tick);
+}
+</script>

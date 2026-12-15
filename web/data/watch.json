@@ -1,0 +1,1131 @@
+{
+  "reviewedAt": "2026-12-15T07:37:00Z",
+  "porterStart": "2026-12-18T00:00:00Z",
+  "airports": [
+    [
+      "CYVR",
+      "Vancouver",
+      "5 pm"
+    ],
+    [
+      "CYYC",
+      "Calgary",
+      "5 pm"
+    ],
+    [
+      "CYWG",
+      "Winnipeg",
+      "6 pm"
+    ],
+    [
+      "CYYZ",
+      "Toronto Pearson",
+      "7 pm"
+    ],
+    [
+      "CYTZ",
+      "Toronto Billy Bishop",
+      "7 pm"
+    ],
+    [
+      "CYOW",
+      "Ottawa",
+      "7 pm"
+    ],
+    [
+      "CYUL",
+      "Montréal",
+      "7 pm"
+    ],
+    [
+      "CYHZ",
+      "Halifax",
+      "8 pm"
+    ],
+    [
+      "CYYT",
+      "St. John’s",
+      "8:30 pm"
+    ]
+  ],
+  "milestones": [
+    [
+      "2026-12-16",
+      "canada-post",
+      "Deadline for postmasters to vote on a proposed agreement"
+    ],
+    [
+      "2026-12-16",
+      "montreal",
+      "Notice starts at 12:01 am local time. Essential services plan accepted"
+    ],
+    [
+      "2026-12-16",
+      "sfu",
+      "Mediation scheduled December 16–17"
+    ],
+    [
+      "2026-12-16",
+      "uottawa",
+      "Professors’ strike vote scheduled to close"
+    ],
+    [
+      "2026-12-17",
+      "porter",
+      "Earliest possible pilot action around 7 pm Eastern"
+    ],
+    [
+      "2026-12-18",
+      "westjet",
+      "End of the scheduled week of talks"
+    ],
+    [
+      "2026-12-31",
+      "cn-rail",
+      "Train crew contract expiry"
+    ],
+    [
+      "2026-12-31",
+      "purolator",
+      "Teamsters contract expiry"
+    ],
+    [
+      "2026-12-31",
+      "westjet",
+      "Pilots’ agreement expiry"
+    ],
+    [
+      "2026-12-31",
+      "yvr-airport",
+      "Airport authority agreement expiry"
+    ],
+    [
+      "2027-01-08",
+      "montreal",
+      "Notice ends at the start of the day in Montréal"
+    ],
+    [
+      "2027-01-08",
+      "federal-public-service",
+      "Technical services mediation scheduled for January 8–9"
+    ],
+    [
+      "2027-01-14",
+      "jazz",
+      "Airport worker talks scheduled for January 14–15"
+    ],
+    [
+      "2027-01-22",
+      "federal-public-service",
+      "Treasury Board strike vote closes at noon Eastern"
+    ],
+    [
+      "2027-03-31",
+      "bc-ports",
+      "Longshore and foreperson agreements expire"
+    ],
+    [
+      "2027-03-31",
+      "ttc",
+      "Local 113 agreement expires"
+    ],
+    [
+      "2027-12-31",
+      "via-rail",
+      "Two rail agreements expire"
+    ],
+    [
+      "2027-12-31",
+      "cpkc",
+      "Train crew and traffic controller contract expiry"
+    ],
+    [
+      "2027-12-31",
+      "new-brunswick-nurses",
+      "Nursing contract expiry"
+    ],
+    [
+      "2029-01-31",
+      "cupw",
+      "Mail carrier agreements expire"
+    ]
+  ],
+  "records": [
+    {
+      "id": "porter",
+      "name": "Porter Airlines",
+      "unit": "Pilots · Air Line Pilots Association (ALPA)",
+      "region": "Canada · Porter-operated flights",
+      "stage": "72-hour strike notice served",
+      "impact": "Major potential impact",
+      "headline": "Porter pilots could strike as early as Thursday, December 17, around 7 pm Eastern.",
+      "summary": "Porter said it expected no travel disruption. A deal could still prevent a strike. A notice alone does not cancel your flight.",
+      "advice": "Check every flight, including your return and connections, before leaving for the airport. Earlier schedule changes are possible. Confirm the email address and mobile number on your booking. For a partner flight, use the airline listed under “operated by”. Check the terms before cancelling voluntarily.",
+      "events": [
+        [
+          "2026-12-15",
+          "Schedules may change earlier",
+          "AP reported that cancellations could begin before the earliest possible walkout.",
+          "Associated Press",
+          "https://apnews.com/article/1c9c40021f25c6c32220102799605dd7"
+        ],
+        [
+          "2026-12-14",
+          "Airline response",
+          "Porter told CityNews it did not expect travel disruptions.",
+          "CityNews",
+          "https://vancouver.citynews.ca/2026/12/14/porter-pilots-serve-72-hour-strike-notice/"
+        ],
+        [
+          "2026-12-14",
+          "Pilots give 72 hours’ notice",
+          "ALPA confirmed it had served notice. An agreement could still prevent a strike.",
+          "Porter pilots · ALPA",
+          "https://poe.alpa.org/conciliation"
+        ],
+        [
+          "2026-12-14",
+          "Earliest reported start is Thursday evening",
+          "The pilots gave notice at about 7 pm Eastern on Monday, putting the earliest possible strike around 7 pm Eastern on December 17.",
+          "Global News",
+          "https://globalnews.ca/news/12192705/porter-pilots-strike-notice/"
+        ],
+        [
+          "2026-12-04",
+          "Pilots authorize possible strike action",
+          "93% of ballots cast supported action if needed. That vote gave the union a mandate without setting a strike date.",
+          "ALPA",
+          "https://www.alpa.org/press-room/2026/12/porter-pilots-vote-to-authorize-strike"
+        ],
+        [
+          "2026-11-18",
+          "Strike vote opens",
+          "ALPA identified December 14 as a possible labour milestone. The union had not issued a strike notice at this stage.",
+          "ALPA",
+          "https://www.alpa.org/press-room/2026/11/porter-pilots-informational-picket-and-strike-authorization-vote"
+        ],
+        [
+          "2026-10-31",
+          "Two bargaining groups at Porter",
+          "Canada’s first-agreement list recorded pilots under 15389-01 and flight attendants under 15400-01. The pilot notice applies to the first group.",
+          "Federal Labour Program",
+          "https://www.canada.ca/en/employment-social-development/services/collective-bargaining-data/negotiations/first-major-fjs.html"
+        ],
+        [
+          "2026-09-10",
+          "Pilots ask for federal conciliation",
+          "The pilots sought help negotiating their first agreement. An expiry calendar alone would have missed this dispute.",
+          "ALPA",
+          "https://www.alpa.org/press-room/2026/09/porter-pilots-file-for-federal-conciliation-in-contract-negotiations-with-porter-airlines"
+        ]
+      ],
+      "link": [
+        "Check your Porter flight",
+        "https://www.flyporter.com/en/manage-flights/flight-status"
+      ],
+      "category": "Flights",
+      "kind": "notice"
+    },
+    {
+      "id": "montreal",
+      "name": "Montréal electrical services commission",
+      "unit": "Commission des services électriques de Montréal · CUPE Local 305",
+      "region": "Montréal, Québec",
+      "stage": "Strike notice issued",
+      "impact": "Local services · Essential coverage planned",
+      "headline": "The notice covers December 16 through the end of January 7.",
+      "summary": "The notice starts at 12:01 am on December 16, 2026 and ends at midnight as January 8, 2027 begins, Montréal time. Québec’s labour tribunal accepted the essential services plan. The notice concerns one municipal commission and gives no indication of a power outage.",
+      "advice": "For work on your street, check the city’s construction map. Look for changes to the notice in tribunal file 1509382.",
+      "events": [
+        [
+          "2026-12-11",
+          "Essential services plan accepted",
+          "The tribunal found the parties’ arrangements sufficient to protect public health and safety during the stated period.",
+          "Québec labour tribunal (French)",
+          "https://www.tat.gouv.qc.ca/menu-utilitaire/actualites/avis-de-greve-demployes-de-la-commission-des-services-electriques-de-montreal-du-16-decembre-2026-a-0-h-01-au-8-janvier-2027-a-0-h"
+        ]
+      ],
+      "link": [
+        "Check Montréal street works",
+        "https://montreal.ca/en/services/obstructions-and-construction-info"
+      ],
+      "category": "Public services",
+      "kind": "notice"
+    },
+    {
+      "id": "burlington-transit",
+      "name": "Burlington Transit",
+      "unit": "CUPE Local 2723 · Bus operators, maintenance and support staff",
+      "region": "Burlington, Ontario",
+      "stage": "Strike authorized",
+      "impact": "Major local disruption possible",
+      "headline": "Burlington bus workers have authorized a strike. January is a possibility.",
+      "summary": "On December 14, CUPE said about 175 workers were covered by the dispute. The union asked Ontario for a formal report on the bargaining impasse. It raised January 2027 as a possibility without naming a walkout date.",
+      "advice": "If you rely on a local bus to reach a GO station, check both legs separately. Follow Burlington Transit for any change to your route.",
+      "events": [
+        [
+          "2026-12-14",
+          "Strike mandate announced",
+          "CUPE 2723 reported a vote in favour of possible action and requested a no-board report. It did not announce any cancelled bus routes.",
+          "CUPE",
+          "https://cupe.ca/news/burlington-transit-workers-deliver-overwhelming-strike-mandate-fight-system-works-employees"
+        ]
+      ],
+      "link": [
+        "Check Burlington bus times",
+        "https://www.burlington.ca/transit/myride/"
+      ],
+      "category": "Transit & ferries",
+      "kind": "vote"
+    },
+    {
+      "id": "federal-public-service",
+      "name": "Federal public service",
+      "unit": "PSAC · Treasury Board PA, TC and EB groups",
+      "region": "Canada-wide",
+      "stage": "Strike vote open",
+      "impact": "Nationwide watch · Services depend on department",
+      "headline": "The federal strike vote closes January 22, 2027 at noon Eastern.",
+      "summary": "About 120,000 workers across three bargaining groups are voting. The technical services group has mediation scheduled for January 8 and 9. A yes vote gives the union authority to act and does not set a shutdown date.",
+      "advice": "If you need federal documents, benefits or an appointment, check the department handling your request. There is no list of closed offices in these union updates.",
+      "events": [
+        [
+          "2026-12-14",
+          "January mediation scheduled",
+          "The TC group and Treasury Board plan to meet a mediator January 8 and 9. That schedule applies to this group only.",
+          "PSAC",
+          "https://psacunion.ca/tc-bargaining-mediation-dates-set-january"
+        ],
+        [
+          "2026-12-08",
+          "Voting timetable published",
+          "Voting opened November 16. Virtual sessions run January 11–22, with voting closing at noon Eastern on January 22.",
+          "PSAC",
+          "https://psacunion.ca/virtual-strike-vote-registration-opens-december-15"
+        ]
+      ],
+      "link": [
+        "Find your federal department",
+        "https://www.canada.ca/en/contact.html"
+      ],
+      "category": "Public services",
+      "kind": "vote"
+    },
+    {
+      "id": "canada-post",
+      "name": "Canada Post",
+      "unit": "Postmasters and assistants · CPAA",
+      "region": "Canada · Mainly rural post offices",
+      "stage": "Agreement vote",
+      "impact": "No strike date in this vote",
+      "headline": "Postmasters are voting on a proposed agreement by December 16.",
+      "summary": "The Canadian Postmasters and Assistants Association extended its ratification deadline to December 16. Members are deciding whether to accept a two-year deal. The vote does not schedule a postal strike.",
+      "advice": "If you need to visit a rural counter, check its hours. For a parcel, check the delivery estimate and destination alerts separately.",
+      "events": [
+        [
+          "2026-12-03",
+          "Voting deadline extended",
+          "The association extended voting on the proposed 2027–28 contract to December 16.",
+          "CPAA · December 3 update",
+          "https://cpaa-acmpa.ca/wp/"
+        ],
+        [
+          "2026-11-13",
+          "Tentative deal announced",
+          "Canada Post and the association announced a proposed two-year agreement subject to a vote.",
+          "Canada Post",
+          "https://www.canadapost-postescanada.ca/cpc/en/our-company/news-and-media/corporate-news/news-release/2026-11-13-canada-post-and-cpaa-reach-tentative-two-year-collective-agreement"
+        ]
+      ],
+      "link": [
+        "Check local mail alerts",
+        "https://www.canadapost-postescanada.ca/servicealerts"
+      ],
+      "category": "Mail & parcels",
+      "kind": "deal"
+    },
+    {
+      "id": "yyc-airport",
+      "name": "Calgary International Airport (YYC)",
+      "region": "Calgary, Alberta",
+      "stage": "Offer rejected",
+      "category": "Flights",
+      "kind": "talk",
+      "impact": "Airport screening watch",
+      "unit": "Unifor Local 2002 · Paladin Airport Security Services",
+      "headline": "Calgary airport screening officers rejected the employer’s offer.",
+      "summary": "Unifor reported that 99.7% of 717 voters rejected the contract offer. The announcement gives no date for a service interruption.",
+      "advice": "Check the airport and airline before leaving. A contract vote alone does not establish delays at security.",
+      "events": [
+        [
+          "2026-12-14",
+          "Contract offer rejected",
+          "The vote concerned the proposed contract for airport screening officers. It did not announce a walkout.",
+          "Unifor",
+          "https://www.unifor.org/news/all-news/unifor-local-2002-members-calgary-airport-vote-997-reject-final-offer"
+        ]
+      ],
+      "link": [
+        "Check Calgary airport",
+        "https://www.yyc.com/"
+      ]
+    },
+    {
+      "id": "sfu",
+      "name": "Simon Fraser University",
+      "unit": "Teaching Support Staff Union · TSSU",
+      "region": "British Columbia",
+      "stage": "Strike authorized",
+      "impact": "Campus watch · Mediation scheduled",
+      "headline": "SFU scheduled mediation for December 14, 16 and 17.",
+      "summary": "The university reported that 63% of voting teaching support staff backed possible strike action in November. Its December 10 update said there was a mandate and no strike underway. The December dates are for mediation.",
+      "advice": "Check course messages for specific changes to tutorials, labs or marking. This vote concerns teaching support staff, a separate group from the faculty association.",
+      "events": [
+        [
+          "2026-12-10",
+          "University reports mandate and mediation dates",
+          "SFU listed three December sessions and said it was preparing contingency plans.",
+          "Simon Fraser University",
+          "https://www.sfu.ca/dashboard/faculty-staff/bargaining/updates/2026/december/november-collective-bargaining-update.html"
+        ]
+      ],
+      "link": [
+        "Read SFU teaching support updates",
+        "https://www.sfu.ca/dashboard/faculty-staff/bargaining/updates/tssu.html"
+      ],
+      "category": "Education",
+      "kind": "vote"
+    },
+    {
+      "id": "uottawa",
+      "name": "University of Ottawa",
+      "unit": "Association of Professors of the University of Ottawa · APUO",
+      "region": "Ottawa, Ontario",
+      "stage": "Strike vote scheduled",
+      "impact": "Campus watch · No class changes announced",
+      "headline": "Professors scheduled a strike vote for December 10–16.",
+      "summary": "The university and professors’ association jointly requested conciliation on December 2. The association scheduled a vote to give its negotiators a strike mandate. December 16 is the scheduled end of voting.",
+      "advice": "Keep checking your faculty’s messages and exam schedule. The vote announcement gives no date for a walkout.",
+      "events": [
+        [
+          "2026-12-03",
+          "Conciliation requested and vote scheduled",
+          "The association said both sides sought outside help and set out the December 10–16 online voting period.",
+          "APUO",
+          "https://apuo.ca/bargaining-bulletin-6-apuo-and-employer-file-for-conciliation/"
+        ]
+      ],
+      "link": [
+        "Check university dates and deadlines",
+        "https://www.uottawa.ca/study/important-academic-dates-deadlines"
+      ],
+      "category": "Education",
+      "kind": "vote"
+    },
+    {
+      "id": "cra",
+      "name": "Canada Revenue Agency",
+      "unit": "PSAC · Union of Taxation Employees",
+      "region": "Canada-wide",
+      "stage": "Strike vote announced",
+      "impact": "Nationwide watch · No service change announced",
+      "headline": "Tax workers plan strike votes for early 2027.",
+      "summary": "The union announced nationwide votes covering 32,000 Canada Revenue Agency workers. Information sessions are planned for early 2027. The announcement gave no exact voting dates or strike date. This is separate from the Treasury Board vote ending January 22.",
+      "advice": "Keep your filing plans in place. For a return or application, check CRA processing times and watch for updates from the agency.",
+      "events": [
+        [
+          "2026-12-10",
+          "National vote announced",
+          "PSAC-UTE said mediation in November did not produce a deal. The union will publish session dates and registration details in the new year.",
+          "PSAC-UTE",
+          "https://psacunion.ca/psac-ute-announces-strike-votes-32000-public"
+        ]
+      ],
+      "link": [
+        "Check CRA processing times",
+        "https://www.canada.ca/en/revenue-agency/corporate/contact-information/check-cra-processing-times.html"
+      ],
+      "category": "Public services",
+      "kind": "vote"
+    },
+    {
+      "id": "ontario-elementary",
+      "name": "Ontario public elementary schools",
+      "unit": "Elementary Teachers’ Federation of Ontario · ETFO",
+      "region": "Ontario",
+      "stage": "Strike authorized",
+      "impact": "Province-wide watch · No closure date announced",
+      "headline": "Ontario elementary educators authorize possible strike action.",
+      "summary": "ETFO reported 97% support in both its teacher and education worker votes. The central mandate allows the union to consider job action. The vote did not schedule a school closure.",
+      "advice": "Check your own school board’s notices before changing child care plans. This entry covers ETFO groups and cannot tell you whether a particular class will run.",
+      "events": [
+        [
+          "2026-11-20",
+          "Unions report wider voting results",
+          "Ontario education unions said over 255,000 teachers and education workers had participated in votes across several bargaining groups.",
+          "ETFO and partner unions",
+          "https://www.etfo.ca/news-publications/media-releases/teachers-and-education-workers-deliver-strong-strike-mandate-across-ontario"
+        ],
+        [
+          "2026-11-18",
+          "ETFO publishes its results",
+          "The education worker and teacher or occasional teacher groups each returned 97% support for a strike mandate.",
+          "ETFO",
+          "https://www.etfo.ca/news-publications/media-releases/97-per-cent-vote-yes"
+        ]
+      ],
+      "link": [
+        "Find your school board",
+        "https://www.ontario.ca/page/find-school-board-or-school-authority"
+      ],
+      "category": "Education",
+      "kind": "vote"
+    },
+    {
+      "id": "cn-rail",
+      "name": "CN Rail",
+      "unit": "Teamsters Canada Rail Conference · Train and yard crews",
+      "region": "Canada",
+      "stage": "Conciliation requested",
+      "impact": "National freight exposure",
+      "headline": "CN crews have asked for federal help as the December 31 contract expiry approaches.",
+      "summary": "The Teamsters filed a dispute notice on December 8 covering about 6,000 Canadian rail workers. They asked for a conciliator to help the parties reach a deal. Neither the filing nor the contract expiry sets a shutdown date.",
+      "advice": "For freight, watch CN’s bargaining updates and ask your carrier about your shipment. For a passenger train, check the operator’s own departure information.",
+      "events": [
+        [
+          "2026-12-09",
+          "CN confirms the dispute filing",
+          "CN confirmed the notice after 13 days of negotiations and identified December 31, 2026 as the contract expiry.",
+          "CN",
+          "https://www.cn.ca/en/newsroom/news/2026/12/tcrc-files-a-notice-of-dispute"
+        ],
+        [
+          "2026-12-08",
+          "Union requests conciliation",
+          "The union says it filed on December 8. Its December 9 release says negotiations began September 14.",
+          "Teamsters Canada",
+          "https://teamsters.ca/blog/2026/12/09/teamsters-request-federal-conciliation-in-talks-with-cn/"
+        ],
+        [
+          "2026-08-31",
+          "Bargaining request announced",
+          "CN reported that the union had asked to begin negotiations for engineers, conductors and other train and yard staff.",
+          "CN",
+          "https://www.cn.ca/en/newsroom/news/2026/08/tcrc-serves-notice-to-commence-bargaining"
+        ]
+      ],
+      "link": [
+        "Read CN bargaining updates",
+        "https://www.cn.ca/en/newsroom/bargaining-updates/cn-and-tcrc"
+      ],
+      "category": "Rail & freight",
+      "kind": "talk"
+    },
+    {
+      "id": "westjet",
+      "name": "WestJet",
+      "unit": "Pilots · Air Line Pilots Association (ALPA)",
+      "region": "Canada-wide · WestJet mainline",
+      "stage": "Direct bargaining",
+      "impact": "Watch for updates",
+      "headline": "WestJet pilots have talks scheduled December 14–18.",
+      "summary": "The union lists a seventh week of bargaining in Calgary. The current pilot agreement expires December 31. Neither date signals a planned interruption.",
+      "advice": "Check the airline for schedule changes. Keep pilot negotiations separate from discussions involving WestJet Encore cabin crew or airport staff.",
+      "events": [
+        [
+          "2026-12-14",
+          "Week seven at the table",
+          "The pilot union calendar lists direct bargaining in Calgary from December 14 through 18.",
+          "WestJet pilots · ALPA",
+          "https://westjetpilots.com/"
+        ],
+        [
+          "2026-10-31",
+          "Pilot agreement listed for December 31 expiry",
+          "The federal bargaining calendar lists pilot agreement 15238-02 separately from WestJet’s Unifor groups.",
+          "Federal Labour Program",
+          "https://www.canada.ca/en/employment-social-development/services/collective-bargaining-data/negotiations/expiries-sje.html"
+        ],
+        [
+          "2026-09-01",
+          "Pilots give notice to bargain",
+          "The pilot union told WestJet it wanted to open negotiations on a third agreement.",
+          "ALPA",
+          "https://www.alpa.org/press-room/2026/09/unified-westjet-pilots-call-on-management-to-break-its-pattern-of-bargaining-failures"
+        ]
+      ],
+      "link": [
+        "Check WestJet flight status",
+        "https://www.westjet.com/en-ca/flights/status"
+      ],
+      "category": "Flights",
+      "kind": "talk"
+    },
+    {
+      "id": "westjet-encore",
+      "name": "WestJet Encore",
+      "unit": "Flight attendants · CUPE Local 8125",
+      "region": "Canada · Regional connections",
+      "stage": "Conciliation requested",
+      "impact": "Watch for updates",
+      "headline": "WestJet Encore cabin crew asked for federal help with talks.",
+      "summary": "The November 9 dispute filing covers about 360 Encore flight attendants. The airline says a federal conciliator will help the parties negotiate. This filing gives no walkout date.",
+      "advice": "Look for WestJet Encore under “operated by” on each flight. A trip can include both an Encore regional flight and a WestJet mainline connection. Their crews have separate agreements.",
+      "events": [
+        [
+          "2026-11-20",
+          "Airline explains what changes",
+          "WestJet said talks would continue with help from a federal conciliator. Encore and WestJet mainline negotiate separate cabin crew agreements.",
+          "WestJet",
+          "https://www.westjet.com/en-ca/media/cabin-crew-compensation-explained"
+        ],
+        [
+          "2026-11-09",
+          "Cabin crew file a notice of dispute",
+          "CUPE asked the federal government for help negotiating pay and working conditions for Encore flight attendants.",
+          "CUPE",
+          "https://cupe.ca/news/westjet-encore-flight-attendants-file-notice-dispute-airline-rags-puck-contract-negotiations"
+        ]
+      ],
+      "link": [
+        "Check WestJet or Encore flights",
+        "https://www.westjet.com/en-ca/flights/status"
+      ],
+      "category": "Flights",
+      "kind": "talk"
+    },
+    {
+      "id": "jazz",
+      "name": "Jazz Aviation",
+      "unit": "Customer and aircraft services · Unifor Local 2002",
+      "region": "Canada · Air Canada Express services operated by Jazz",
+      "stage": "Direct bargaining",
+      "impact": "Watch for updates",
+      "headline": "Jazz airport workers have talks scheduled for January 14–15, 2027.",
+      "summary": "The union reported progress on non-monetary issues in November. January 14 and 15 are negotiation dates. The union update contains no strike timetable.",
+      "advice": "Check which airline operates your Air Canada Express flight. This bargaining update covers a specific Jazz employee group, not all Air Canada flights.",
+      "events": [
+        [
+          "2026-11-17",
+          "Further negotiations set for January",
+          "After meetings on November 10–12, the union announced two more days of talks for January 14 and 15.",
+          "Unifor Local 2002",
+          "https://www.unifor2002.org/News-Room/Jazz-Aviation-L-P/Jazz-Customer-and-Aircraft-Services/Jazz-CSA-ACS-Members-Bargaining-Update-%E2%80%93-Making-P"
+        ]
+      ],
+      "link": [
+        "Check Air Canada flight status",
+        "https://www.aircanada.com/home/ca/en/aco/flight-status"
+      ],
+      "category": "Flights",
+      "kind": "talk"
+    },
+    {
+      "id": "saskatchewan-health",
+      "name": "Saskatchewan health services",
+      "unit": "CUPE Local 5430 · Health care workers",
+      "region": "Saskatchewan",
+      "stage": "Talks at an impasse",
+      "impact": "Bargaining watch · No disruption announced",
+      "headline": "Health workers report stalled talks and seek outside help.",
+      "summary": "CUPE 5430 said December 14 that it had prepared a letter declaring an impasse. It expects a mediator or conciliator to help restart talks. This update did not announce strike dates or facility closures.",
+      "advice": "For local service changes, check Saskatchewan Health Authority’s facility notices. These can have several causes, so do not attribute a closure to bargaining without confirmation.",
+      "events": [
+        [
+          "2026-12-14",
+          "Union reports an impasse",
+          "The union said its previous agreement expired in March 2023 and that talks had stalled.",
+          "CUPE 5430",
+          "https://cupe5430.ca/your-bargaining-update-december-14-2026/"
+        ]
+      ],
+      "link": [
+        "Check current emergency service disruptions",
+        "https://www.saskhealthauthority.ca/news-events/service-disruptions"
+      ],
+      "category": "Health",
+      "kind": "talk"
+    },
+    {
+      "id": "south-stormont",
+      "name": "South Stormont municipal services",
+      "unit": "Township workers · CUPE Local 4219",
+      "region": "South Stormont, Ontario",
+      "stage": "Labour ministry report requested",
+      "impact": "Local watch · No service cuts announced",
+      "headline": "Township workers request a formal report on stalled talks.",
+      "summary": "The union represents workers who plow roads, collect garbage, maintain water infrastructure and staff arenas. Its December 14 update reported a request for a provincial no-board report. The request itself sets no service interruption date.",
+      "advice": "Check township notices for winter road work, waste collection and arena hours. Look for confirmation of any changes before altering your plans.",
+      "events": [
+        [
+          "2026-12-14",
+          "Workers ask Ontario to issue a report",
+          "CUPE said workers requested the report the previous week. The collective agreement expired in March 2026.",
+          "CUPE",
+          "https://cupe.ca/news/more-responsibility-less-pay-south-stormont-municipal-workers-call-no-board-frustration"
+        ]
+      ],
+      "link": [
+        "Read South Stormont public notices",
+        "https://www.southstormont.ca/news/public-notices/"
+      ],
+      "category": "Public services",
+      "kind": "talk"
+    },
+    {
+      "id": "bc-ferries",
+      "name": "BC Ferries",
+      "unit": "BC Ferry & Marine Workers’ Union",
+      "region": "Coastal British Columbia",
+      "stage": "In talks",
+      "impact": "Agreement continues during bargaining",
+      "headline": "BC Ferries says the previous agreement remains in effect during talks.",
+      "summary": "BC Ferries reported on November 24 that bargaining continued after the October 2025 expiry. The union describes a contract process that sends unresolved issues to a binding arbitration panel.",
+      "advice": "Check your route for actual sailing changes. The old expiry date gives no reason by itself to change a booking.",
+      "events": [
+        [
+          "2026-11-24",
+          "Operator reports continuing talks",
+          "BC Ferries said the previous agreement still applied. The union represents about four in five employees.",
+          "BC Ferries quarterly report, page 13 (PDF)",
+          "https://www.bcferries.com/web_image/hdd/h06/9119158403102.pdf#page=13"
+        ],
+        [
+          "2026-09-29",
+          "Union explains the arbitration clause",
+          "The union said the contract requires a panel to decide unresolved bargaining issues and restricts strike action in this round.",
+          "BC Ferry & Marine Workers’ Union",
+          "https://www.bcfmwu.com/news/when-workers-cant-strike-employers-can-wait/"
+        ]
+      ],
+      "link": [
+        "Check current sailings",
+        "https://www.bcferries.com/current-conditions"
+      ],
+      "category": "Transit & ferries",
+      "kind": "talk"
+    },
+    {
+      "id": "bc-ports",
+      "name": "British Columbia ports",
+      "unit": "BC Maritime Employers Association · ILWU Canada and ILWU Local 514",
+      "region": "British Columbia",
+      "stage": "Bargaining requested",
+      "impact": "Coastwide freight watch",
+      "headline": "B.C. port employers expect bargaining to begin in January 2027.",
+      "summary": "Employers have given notice to begin talks for more than 8,600 longshore workers and forepersons. Both agreements expire March 31, 2027. This step sets no shutdown date.",
+      "advice": "Check which group a headline refers to. For a container or other time-sensitive shipment, ask your carrier about the terminal handling it.",
+      "events": [
+        [
+          "2026-11-30",
+          "Employers start the renewal process",
+          "The BCMEA expected procedural meetings in December and bargaining in January 2027. The two agreements cover workers and forepersons along the West Coast.",
+          "BC Maritime Employers Association",
+          "https://www.bcmaritime.com/negotiations/bcmea-issues-notice-to-commence-collective-bargaining-to-ilwu-canada-ilwu-local-514-on-an-industry-basis/"
+        ],
+        [
+          "2026-10-31",
+          "A separate December date",
+          "The federal calendar lists December 31, 2026 for Vancouver Fraser Port Authority office support workers under file 03314-13.",
+          "Federal bargaining calendar",
+          "https://www.canada.ca/en/employment-social-development/services/collective-bargaining-data/negotiations/expiries-sje.html"
+        ],
+        [
+          "2023-08-04",
+          "Longshore members approve the agreement",
+          "The federal inquiry records member ratification on August 4, 2023 and a term through March 31, 2027.",
+          "Federal industrial inquiry into West Coast ports",
+          "https://www.canada.ca/en/employment-social-development/programs/labour-relations/reports/industrial-inquiry-commission-longshoring-west-coast-ports.html"
+        ]
+      ],
+      "link": [
+        "Check BCMEA negotiation updates",
+        "https://www.bcmaritime.com/workforce/negotiations/"
+      ],
+      "category": "Rail & freight",
+      "kind": "talk"
+    },
+    {
+      "id": "yvr-airport",
+      "name": "Vancouver International Airport (YVR)",
+      "unit": "Vancouver Airport Authority · PSAC / UCTE Local 20221",
+      "region": "Richmond, British Columbia",
+      "stage": "In talks",
+      "impact": "Airport operations watch",
+      "headline": "YVR’s airport authority and union opened talks ahead of December 31.",
+      "summary": "The federal calendar lists a December 31, 2026 contract expiry for 587 airport authority employees. Airline pilots, cabin crews and other airport employers have their own negotiations.",
+      "advice": "Use YVR’s departure board and your airline’s flight status. The airport authority’s contract date is not a flight cancellation.",
+      "events": [
+        [
+          "2026-10-31",
+          "Expiry on the federal calendar",
+          "File 10160-08 lists airport trades, equipment and office roles under an agreement ending December 31, 2026.",
+          "Employment and Social Development Canada",
+          "https://www.canada.ca/en/employment-social-development/services/collective-bargaining-data/negotiations/expiries-sje.html"
+        ],
+        [
+          "2026-10-14",
+          "First bargaining week reported",
+          "PSAC described meetings with management from October 5 to 9 about job security, affordability and privatization.",
+          "PSAC British Columbia",
+          "https://psacbc.com/bargaining-begins-for-members-at-yvr-airport/"
+        ]
+      ],
+      "link": [
+        "Check YVR departures",
+        "https://www.yvr.ca/en/passengers/flights/departing-flights"
+      ],
+      "category": "Flights",
+      "kind": "talk"
+    },
+    {
+      "id": "purolator",
+      "name": "Purolator",
+      "unit": "Teamsters Canada · File 10344-07",
+      "region": "Canada",
+      "stage": "Contract calendar",
+      "impact": "Renewal date only",
+      "headline": "The Teamsters agreement lists December 31, 2026 as its expiry date.",
+      "summary": "The federal register lists 11,000 employees for this agreement. Contract expiry alone sets no delivery interruption.",
+      "advice": "Check the carrier for parcel information. The Teamsters renewal page explains the bargaining process.",
+      "events": [
+        [
+          "2026-10-31",
+          "Renewal on the calendar",
+          "Federal file 10344-07 covers drivers and other represented workers across Canada.",
+          "Federal Labour Program",
+          "https://www.canada.ca/en/employment-social-development/services/collective-bargaining-data/negotiations/expiries-sje.html"
+        ]
+      ],
+      "link": [
+        "Purolator tracking",
+        "https://www.purolator.com/en"
+      ],
+      "category": "Mail & parcels",
+      "kind": "renewal"
+    },
+    {
+      "id": "ttc",
+      "name": "Toronto Transit Commission (TTC)",
+      "unit": "Amalgamated Transit Union Local 113 · Main agreement",
+      "region": "Toronto, Ontario",
+      "stage": "Contract calendar",
+      "impact": "Renewal date only",
+      "headline": "The TTC’s main Local 113 contract runs through March 31, 2027.",
+      "summary": "The three-year agreement covers April 2024 through March 2027. The strike deadline in the TTC’s published bargaining history was in June 2024 and the parties averted that walkout.",
+      "advice": "Recheck bargaining announcements in early 2027. Use TTC alerts to check a subway, streetcar or bus trip.",
+      "events": [
+        [
+          "2024-07-05",
+          "Terms made public",
+          "The TTC released a board document showing the March 31, 2027 expiry on page 2. Page 1 describes how the June 2024 strike was averted.",
+          "TTC board document (PDF)",
+          "https://pw.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2024/June-20/CA_Released_070524_TTC_and_ATU_Local_113_Collective_Agreement-Ratification.pdf#page=2"
+        ]
+      ],
+      "link": [
+        "Check TTC service alerts",
+        "https://www.ttc.ca/en"
+      ],
+      "category": "Transit & ferries",
+      "kind": "renewal"
+    },
+    {
+      "id": "via-rail",
+      "name": "VIA Rail",
+      "unit": "Unifor Council 4000 and Local 100",
+      "region": "Canada",
+      "stage": "Contract calendar",
+      "impact": "Renewal date only",
+      "headline": "Two VIA Rail agreements run through December 31, 2027.",
+      "summary": "VIA Rail reported that roughly 2,500 workers are covered by these agreements. The CN freight crew negotiations in December 2026 are a separate file.",
+      "advice": "For an upcoming trip, check your train number with VIA. A dispute involving another railway does not establish a change to your departure.",
+      "events": [
+        [
+          "2025-07-17",
+          "VIA announces ratification",
+          "Members approved three-year agreements for January 1, 2025 through December 31, 2027.",
+          "VIA Rail",
+          "https://corpo.viarail.ca/en/news/via-rail-and-unifor-ratify-new-collective-agreements-ensuring-stability-and-growth-through-2027"
+        ]
+      ],
+      "link": [
+        "Check VIA train status",
+        "https://www.viarail.ca/en/plan/train-schedules"
+      ],
+      "category": "Rail & freight",
+      "kind": "renewal"
+    },
+    {
+      "id": "cpkc",
+      "name": "Canadian Pacific Kansas City (CPKC)",
+      "unit": "Teamsters Canada Rail Conference · Train crews and rail traffic controllers",
+      "region": "Canada",
+      "stage": "Contract calendar",
+      "impact": "Freight renewal date only",
+      "headline": "Two CPKC rail agreements run through December 31, 2027.",
+      "summary": "An arbitrator set four-year terms for CPKC train crews and rail traffic controllers. The December 2026 filing by Teamsters at CN concerns a different employer.",
+      "advice": "Check whether your shipment uses CPKC or CN. For commuter services using their tracks, consult the passenger operator for any service changes.",
+      "events": [
+        [
+          "2025-05-30",
+          "CPKC reports the arbitration decision",
+          "The new contracts cover January 1, 2024 through December 31, 2027 and required no further ratification vote.",
+          "CPKC",
+          "https://investor.cpkcr.com/news/press-release-details/2025/CPKC-receives-arbitration-decision-establishing-new-TCRC-collective-agreements/default.aspx"
+        ]
+      ],
+      "link": [
+        "Read the CPKC announcement",
+        "https://investor.cpkcr.com/news/press-release-details/2025/CPKC-receives-arbitration-decision-establishing-new-TCRC-collective-agreements/default.aspx"
+      ],
+      "category": "Rail & freight",
+      "kind": "renewal"
+    },
+    {
+      "id": "new-brunswick-nurses",
+      "name": "New Brunswick nurses",
+      "unit": "New Brunswick Nurses Union · Part III nurses",
+      "region": "New Brunswick",
+      "stage": "Contract calendar",
+      "impact": "Long-range renewal · No strike signal",
+      "headline": "The nursing agreement runs through December 31, 2027.",
+      "summary": "This is a scheduled contract renewal to watch. The province reported that the union represented more than 9,000 nurses when the agreement was signed. Its expiry date alone gives no reason to expect a service interruption.",
+      "advice": "Use this date to check for renewal news closer to the end of 2027. There is no reason to change an appointment based on a contract expiry.",
+      "events": [
+        [
+          "2025-10-23",
+          "Province announces signed agreement",
+          "The government confirmed a four-year agreement retroactive to January 1, 2024.",
+          "Government of New Brunswick",
+          "https://www.gnb.ca/en/news/n-b.2025.10.new-collective-agreement-signed-with-nurses.html"
+        ]
+      ],
+      "link": [
+        "Read the provincial contract and expiry date (PDF)",
+        "https://www2.gnb.ca/content/dam/gnb/Departments/ohr-brh/pdf/ca/303-e.pdf#page=1"
+      ],
+      "category": "Health",
+      "kind": "renewal"
+    },
+    {
+      "id": "pal",
+      "name": "PAL Airlines",
+      "unit": "Pilots · Air Line Pilots Association (ALPA)",
+      "region": "Canada · PAL-operated flights",
+      "stage": "Tentative agreement",
+      "impact": "Proposed deal",
+      "headline": "PAL pilot leaders sent a proposed agreement to members on December 7.",
+      "summary": "The proposal followed a strike authorization vote six days earlier. The December 7 update leaves the final ratification result open. The strike vote alone cannot establish a service change.",
+      "advice": "Check your PAL itinerary and look for an update from the pilots. PAL flight attendants separately ratified their own agreement on December 1.",
+      "events": [
+        [
+          "2026-12-07",
+          "Pilot leaders approve proposal for a vote",
+          "More than 200 pilots would have an opportunity to review and vote on the tentative agreement.",
+          "ALPA",
+          "https://www.alpa.org/press-room/2026/12/pal-airlines-pilot-leaders-approve-tentative-agreement-for-member-ratification"
+        ],
+        [
+          "2026-12-01",
+          "Pilot strike vote passes",
+          "99% of votes cast supported possible job action. December 7 was conditional on further steps.",
+          "ALPA",
+          "https://www.alpa.org/press-room/2026/12/pal-pilots-vote-overwhelmingly-to-authorize-strike"
+        ],
+        [
+          "2026-12-01",
+          "Flight attendants ratify a separate deal",
+          "CUPE announced the outcome for cabin crew. That vote did not decide the pilot contract.",
+          "CUPE",
+          "https://cupe.ca/news/pal-airlines-flight-attendants-ratify-new-collective-agreement"
+        ],
+        [
+          "2026-11-17",
+          "Pilot strike vote opens",
+          "The pilots began a vote after conciliation ended.",
+          "ALPA",
+          "https://www.alpa.org/press-room/2026/11/pal-pilots-open-strike-authorization-vote-as-cooling-off-period-begins"
+        ]
+      ],
+      "link": [
+        "Find PAL flight status",
+        "https://booking.palairlines.ca/"
+      ],
+      "category": "Flights",
+      "kind": "deal"
+    },
+    {
+      "id": "canadian-north",
+      "name": "Canadian North",
+      "unit": "Flight attendants · CUPE Local 8111",
+      "region": "Northern Canada",
+      "stage": "Tentative agreement",
+      "impact": "Proposed deal",
+      "headline": "A proposed agreement changes the earlier December 19 forecast.",
+      "summary": "A November warning mentioned December 19 only if negotiations failed. On November 30 the union reported a tentative agreement covering about 200 flight attendants. The earlier date is not a scheduled strike.",
+      "advice": "For travel to a northern community with few flights, check your complete itinerary directly with the carrier. Look for the result of the flight attendants’ vote.",
+      "events": [
+        [
+          "2026-11-30",
+          "Cabin crew reach a tentative agreement",
+          "CUPE said details would follow a member vote. This announcement superseded the earlier assumption that no deal would be reached.",
+          "CUPE",
+          "https://cupe.ca/news/cupe-8111-and-canadian-north-reach-tentative-agreement"
+        ],
+        [
+          "2026-11-18",
+          "Conditional December date reported",
+          "The union said a strike could be possible from December 19 if no agreement were reached.",
+          "Nunatsiaq News",
+          "https://nunatsiaq.com/stories/article/canadian-north-flight-attendants-could-strike-dec-19/"
+        ],
+        [
+          "2026-08-25",
+          "Flight attendants report a dispute",
+          "CUPE filed a notice after negotiations over scheduling, compensation and working conditions.",
+          "CUPE",
+          "https://cupe.ca/news/canadian-north-flight-attendants-file-notice-dispute"
+        ]
+      ],
+      "link": [
+        "Contact Canadian North for flight status",
+        "https://canadiannorth.com/contact/"
+      ],
+      "category": "Flights",
+      "kind": "deal"
+    },
+    {
+      "id": "victoria",
+      "name": "BC Transit · Victoria",
+      "unit": "Unifor Local 333-BC · Operators and maintenance workers",
+      "region": "Greater Victoria, British Columbia",
+      "stage": "Ratified",
+      "impact": "November strike averted",
+      "headline": "Victoria transit workers approved a new deal after calling off the November 27 strike.",
+      "summary": "BC Transit withdrew the planned one-day shutdown on November 26. On December 10, Unifor reported that 84% voted to approve the agreement.",
+      "advice": "Disregard old November 27 shutdown announcements. Check current service alerts for the route you plan to take.",
+      "events": [
+        [
+          "2026-12-10",
+          "Members ratify the deal",
+          "Unifor reported 84% support for a new collective agreement in Greater Victoria.",
+          "Unifor",
+          "https://www.unifor.org/news/all-news/victoria-transit-workers-ratify-new-collective-agreement-bc-transit"
+        ],
+        [
+          "2026-11-26",
+          "Strike withdrawn",
+          "BC Transit confirmed that regular service would operate November 27 and that the overtime and uniform bans would end.",
+          "BC Transit",
+          "https://www.bctransit.com/tentative-agreement-reached-between-bc-transit-and-unifor-local-333-2026-11-26/"
+        ],
+        [
+          "2026-11-20",
+          "One-day suspension announced",
+          "The original plan would have stopped fixed-route buses on November 27. Victoria handyDART was outside the dispute.",
+          "Original BC Transit advisory",
+          "https://www.bctransit.com/unifor-local-333-to-commence-strike-action-on-friday-november-27-2026-11-20/"
+        ]
+      ],
+      "link": [
+        "Check BC Transit service alerts",
+        "https://www.bctransit.com/customer-alert-system/"
+      ],
+      "category": "Transit & ferries",
+      "kind": "deal"
+    },
+    {
+      "id": "marine-atlantic",
+      "name": "Marine Atlantic",
+      "unit": "Unifor · Agreements B and C",
+      "region": "Nova Scotia and Newfoundland and Labrador",
+      "stage": "Settled",
+      "impact": "Earlier dispute settled",
+      "headline": "Marine Atlantic’s 2026 talks with Unifor ended in an arbitration settlement.",
+      "summary": "A June agreement covered wages and benefits. An arbitrator resolved the remaining issues after July hearings. The union reported the outcome in August.",
+      "advice": "Older reports about these negotiations do not describe the status of a Christmas sailing. Check your crossing and vehicle reservation directly.",
+      "events": [
+        [
+          "2026-08-17",
+          "Union reports the awards",
+          "Unifor’s August update details the settlement of both agreements following hearings in Halifax on July 28 and 29.",
+          "Unifor bargaining updates",
+          "https://www.unifor.org/campaigns/all-campaigns/marine-atlantic-bargaining-2026"
+        ]
+      ],
+      "link": [
+        "Check Marine Atlantic advisories",
+        "https://www.marineatlantic.ca/travel-advisory"
+      ],
+      "category": "Transit & ferries",
+      "kind": "deal"
+    },
+    {
+      "id": "nova-scotia-schools",
+      "name": "Nova Scotia school support workers",
+      "unit": "Nova Scotia School Board Council of Unions · CUPE",
+      "region": "Nova Scotia",
+      "stage": "Agreement ratified",
+      "impact": "Earlier warning resolved",
+      "headline": "Nova Scotia school support workers accepted a new deal.",
+      "summary": "The province confirmed on November 27 that workers had approved the November 20 deal. The earlier strike warning in this dispute should no longer drive family plans.",
+      "advice": "For current school operations, use your regional education centre. A new disruption would need a separate notice.",
+      "events": [
+        [
+          "2026-11-27",
+          "Agreement approved",
+          "The province confirmed that CUPE school support workers ratified the November 20 agreement.",
+          "Government of Nova Scotia",
+          "https://news.novascotia.ca/en/2026/11/27/statement-cupe-school-support-workers-ratification-vote"
+        ],
+        [
+          "2026-11-20",
+          "Union reported notice still in place",
+          "The union said the original notice remained in effect as it sought a return to talks. The later ratification supersedes this warning.",
+          "CUPE",
+          "https://cupe.ca/news/school-support-workers-invite-government-back-bargaining-table-monday"
+        ]
+      ],
+      "link": [
+        "Find Nova Scotia education contacts",
+        "https://www.ednet.ns.ca/eecd-contacts/home"
+      ],
+      "category": "Education",
+      "kind": "deal"
+    },
+    {
+      "id": "cupw",
+      "name": "Canada Post letter carriers",
+      "unit": "Urban and rural or suburban delivery · CUPW",
+      "region": "Canada",
+      "stage": "Ratified",
+      "impact": "Agreement accepted",
+      "headline": "The two CUPW agreements run through January 31, 2029.",
+      "summary": "The urban and rural or suburban units accepted their agreements in June. The December postmasters’ vote concerns different employees.",
+      "advice": "Follow your parcel and check local service alerts. Delivery times can change for reasons unrelated to bargaining.",
+      "events": [
+        [
+          "2026-06-01",
+          "Members approved two agreements",
+          "The union reported approval by the urban and rural or suburban units.",
+          "Canada Post",
+          "https://www.canadapost-postescanada.ca/cpc/en/our-company/news-and-media/corporate-news/news-release/2026-06-01-canada-post-cupw-represented-employees-vote-to-accept-tentative-agreements"
+        ],
+        [
+          "2026-01-29",
+          "Final text agreed",
+          "The union and employer finalized proposals after reaching tentative deals in December 2025.",
+          "Canada Post",
+          "https://www.canadapost-postescanada.ca/cpc/en/our-company/news-and-media/corporate-news/negotiations/2026-01-29-canada-post-and-cupw-finalize-tentative-agreements"
+        ]
+      ],
+      "link": [
+        "Check local mail alerts",
+        "https://www.canadapost-postescanada.ca/servicealerts"
+      ],
+      "category": "Mail & parcels",
+      "kind": "deal"
+    }
+  ]
+}

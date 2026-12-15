@@ -3,6 +3,8 @@ on:
   pull_request:
   push:
     branches: [main]
+  schedule:
+    - cron: '17 * * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,6 +28,9 @@ jobs:
         run: node --test tests/*.test.mjs
       - name: Test the builder
         run: python3 -m unittest discover -s tests -v
+      - name: Check official labour sources
+        if: github.event_name != 'pull_request'
+        run: python3 scripts/refresh.py
       - name: Build the static application
         run: python3 scripts/build.py
       - name: Check whether the tool has been initialized

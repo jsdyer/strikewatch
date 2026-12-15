@@ -1,16 +1,35 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "strikewatch",
+  "title": "Strike Watch Canada",
+  "description": "Check upcoming Canadian strikes, labour votes and service changes. Compare Porter Airlines flight dates, follow Canada Post negotiations and find the next confirmed update.",
+  "category": "explorers",
+  "tags": [
+    "upcoming strikes in Canada",
+    "Porter Airlines strike",
+    "Porter pilot strike notice",
+    "flight cancellations",
+    "Canada Post strike",
+    "airlines",
+    "transit",
+    "WestJet",
+    "Purolator",
+    "rail",
+    "federal workers",
+    "strike votes",
+    "collective bargaining",
+    "service disruptions",
+    "lockouts",
+    "labour disputes",
+    "holiday travel"
+  ],
+  "icon": "calendar-days",
+  "url": "/strikewatch/",
+  "source": "https://github.com/jsdyer/strikewatch",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "cadence": "Hourly",
+    "detail": "Dated union, employer and labour board announcements, with separate federal collective agreement records."
   }
 }

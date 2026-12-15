@@ -1,0 +1,136 @@
+"""Local coverage of monitoring, deliberately independent of the network."""
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+import sys
+import unittest
+from unittest.mock import Mock, patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import refresh as r
+
+NOW = datetime(2026, 12, 15, 7, tzinfo=timezone.utc)
+NOTICE = "Porter pilots have served a 72-hour strike notice."
+TAT = """<html><title>Tribunal administratif du travail</title>
+<h2>Décisions en services essentiels</h2>
+<ul><li>1509382 : Syndicat c. Commission de Montréal. Avis de grève à durée déterminée
+du 16 décembre 2026 à 0 h 01 au 8 janvier 2027 à 0 h. Le TAT juge suffisants les services essentiels.</li>
+<li>1494871 : Union c. Organisation. Avis de grève à durée déterminée du 22 septembre à 6 h au 28 septembre à 6 h.</li>
+<li>1111111 : Union c. Fermée. Avis de grève à durée déterminée du 20 novembre 2026 à 0 h 01 au 30 novembre 2026 à 23 h 59.</li>
+</ul></html>"""
+PORTER = "Global News"
+
+
+def page(text):
+    return "<html><body>" + text + "</body></html>"
+
+
+def item(title="Porter pilots issue strike notice", slug="new", day=14, publisher="globalnews.ca"):
+    return f"""<item><title>{title}</title><link>https://{publisher}/{slug}</link>
+    <pubDate>Mon, {day} Dec 2026 20:14:34 -0500</pubDate></item>"""
+
+
+def feed(*items):
+    return "<rss><channel>" + "".join(items) + "</channel></rss>"
+
+
+def fixture(url):
+    if url == r.CHECKS["quebec"]:
+        return TAT
+    if url == r.CHECKS["porter"]:
+        return page(NOTICE)
+    if url == r.CHECKS["postmasters"]:
+        return page("Postmasters and Assistants Association. Ratification voting deadline has been extended to December 16, 2026.")
+    if url == r.CHECKS["westjet"]:
+        return page("WestJet negotiations Current Stage Stage 3: Direct Bargaining")
+    return feed(item())
+
+
+class Monitor(unittest.TestCase):
+    def test_only_explicit_union_confirmation(self):
+        self.assertEqual(r.marker("porter", page(NOTICE.replace("-", "‑"))), "notice")
+        for body in ("Porter pilots may strike.", NOTICE + " A tentative agreement is in place.",
+                     NOTICE + " The strike was averted.", "Porter pilots <script>" + NOTICE + "</script>"):
+            self.assertEqual(r.marker("porter", page(body)), "changed")
+        for raw in (page("Just a moment"), "<html>" + NOTICE):
+            with self.assertRaises(ValueError):
+                r.marker("porter", raw)
+
+    def test_tat_local_dates(self):
+        rows = r.tribunal(TAT, NOW)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["case"], "1509382")
+        self.assertEqual(rows[0]["organization"], "Commission de Montréal")
+        self.assertEqual(rows[0]["startAt"], "2026-12-16T05:01:00Z")
+        self.assertEqual(rows[0]["endAt"], "2027-01-08T05:00:00Z")
+        self.assertEqual(r.tribunal(TAT, r.utc(rows[0]["endAt"])), [])
+        self.assertEqual(r.tribunal(TAT.replace("Le TAT", "Avis retiré. Le TAT"), NOW), [])
+        with self.assertRaises(ValueError):
+            r.tribunal(TAT.replace("16 décembre", "32 décembre"), NOW)
+        with self.assertRaises(ValueError):
+            r.tribunal(page("Notices"), NOW)
+
+    def test_rss_current_matching_publisher_only(self):
+        raw = feed(item(), item("Porter pilots still in talks", "old", 12),
+                   item(day=18), item(day=2), item(publisher="globalnews.ca.invalid"),
+                   item("Porter introduces new summer route"), item("Reporter suspended during strike"))
+        rows = r.latest(r.rss(PORTER, raw, NOW))
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["topic"], "porter")
+        self.assertEqual(rows[0]["url"], "https://globalnews.ca/new")
+        self.assertEqual(rows[0]["publishedAt"], "2026-12-15T01:14:34Z")
+        with self.assertRaises(ValueError):
+            r.rss(PORTER, '<!DOCTYPE html><html></html>', NOW)
+        with self.assertRaises(ValueError):
+            r.rss(PORTER, feed(item().replace("pubDate", "missing")), NOW)
+
+    def test_distinct_check_and_confirmation_times(self):
+        saved = r.live(NOW, {}, fixture)
+        self.assertEqual(saved["postmasters"]["state"], "deadline")
+        self.assertEqual(saved["westjet"]["state"], "direct")
+        self.assertEqual(saved["porter"]["state"], "notice")
+        self.assertEqual(len(saved["headlines"]), 1)
+        self.assertNotIn("reviewedAt", saved)
+        quick_roll = r.live(NOW + timedelta(hours=1), saved, lambda u:
+                            feed(item("News about other events")) if u in r.FEEDS.values() else fixture(u))
+        self.assertEqual(quick_roll["headlines"], saved["headlines"])
+        with patch("sys.stderr"):
+            missed = r.live(NOW + timedelta(hours=1), saved, Mock(side_effect=OSError()))
+            old = r.live(NOW + timedelta(days=27), missed, Mock(side_effect=OSError()))
+        self.assertEqual(missed["porter"]["state"], "unavailable")
+        self.assertNotEqual(saved["checkedAt"], missed["checkedAt"])
+        self.assertEqual(saved["checkedAt"], missed["porter"]["lastVerifiedAt"])
+        self.assertEqual(missed["quebec"]["state"], "unavailable")
+        self.assertEqual(missed["quebec"]["notices"], saved["quebec"]["notices"])
+        self.assertEqual(saved["headlines"], missed["headlines"])
+        self.assertEqual(old["quebec"]["notices"], [])
+        self.assertEqual(old["headlines"], [])
+        changed = r.live(NOW + timedelta(hours=2), saved,
+                         lambda url: fixture(url).replace(NOTICE, "Porter pilots reach tentative agreement"))
+        self.assertEqual(changed["porter"]["state"], "changed")
+        self.assertEqual(changed["porter"]["lastVerifiedAt"], saved["checkedAt"])
+
+    def test_only_daily_esdc_with_verified_backup(self):
+        ed = "2026-10-31"
+        saved = dict(sources=r.calendar_import.SOURCES, asOf=ed,
+                     records=[dict(employer="Airport", employees=100, union="Example", unit="Staff",
+                                   category="Air travel", file="12345-01", place="BC",
+                                   source="expiry", edition=ed, expires="2026-12-31")])
+        bad = dict(saved, sources={"expiry": "https://unknown.invalid/"})
+        old = dict(asOf=ed, state="ok", lastVerifiedAt=r.iso(NOW - timedelta(hours=2)))
+        collect = Mock(side_effect=OSError())
+        self.assertEqual(r.calendar(NOW, [bad, saved], old, collect), (saved, old))
+        collect.assert_not_called()
+        with patch("sys.stderr"):
+            data, status = r.calendar(NOW + timedelta(days=1), [bad, saved], old, collect)
+            self.assertEqual(data, saved)
+            self.assertEqual(status["state"], "unavailable")
+            self.assertEqual(status["lastVerifiedAt"], old["lastVerifiedAt"])
+            with self.assertRaises(ValueError):
+                r.calendar(NOW, [bad], old, collect)
+        self.assertEqual(collect.call_count, 2)
+        corrected = dict(saved, records=[dict(saved["records"][0], employer="Updated")])
+        self.assertEqual(r.calendar(NOW, [saved, corrected], old, collect), (corrected, old))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,45 @@
+import json, re,sys, tempfile,unittest
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
+from pathlib import Path
+import shutil
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+from build import ROOT,build
+from publish import situation,BASE,PAGES
+class Publication(unittest.TestCase):
+    def test_live_review_safeguards(self):
+        d={'reviewedAt':'2026-12-15T07:34:00Z','porterStart':'2026-12-18T00:00:00Z'}
+        now=datetime(2026,12,15,8,tzinfo=timezone.utc)
+        status={'porter':{'state':'notice','checkedAt':'2026-12-15T07:36:00Z'}}
+        self.assertEqual(situation(d,status,now)[0],'notice')
+        self.assertEqual(situation(d,{},now)[0],'unavailable')
+        for obj in [{'porter':{'state':'changed'}},{'headlines':[{'topic':'porter','publishedAt':'2026-12-15T07:55:00Z'}]}]:
+            self.assertEqual(situation(d,obj,now)[0],'review')
+        self.assertEqual(situation(d,status,datetime(2026,12,18,tzinfo=timezone.utc))[0],'review')
+    def test_public_search_and_new_record(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for name in ['README.md','tool.json']:shutil.copy(ROOT/name,root)
+            shutil.copytree(ROOT/'web',root/'web')
+            f=root/'web/data/watch.json';d=json.loads(f.read_text())
+            d['records'].append(dict(d['records'][-1],id='test-union',name='A <new> & growing union'))
+            f.write_text(json.dumps(d))
+            build(root)
+            out=root/'dist'
+            urls=[v.text for v in ET.parse(out/'sitemap.xml').iter() if v.tag.endswith('}loc')]
+            self.assertEqual(len(urls),len(PAGES)+1)
+            names=set()
+            for url in urls:
+                p=(out/url.removeprefix(BASE)/'index.html').read_text()
+                self.assertEqual(p.count('rel="canonical"'),1)
+                self.assertIn('rel="canonical" href="'+url+'"',p)
+                self.assertIn('property="og:image"',p)
+                self.assertEqual(p.count('data-coolcode-commitments'),1)
+                self.assertEqual(p.count('tool-metrics.js'),1)
+                names.add(re.search('<title>(.+?)</title>',p)[1])
+                graph=[json.loads(s) for s in re.findall('<script type="application/ld\\+json">(.+?)</script>',p)]
+                self.assertTrue(any(x.get('@type')=='BreadcrumbList' for x in graph))
+                self.assertTrue(any('@graph' in x for x in graph))
+            self.assertEqual(len(names),len(urls))
+            self.assertIn('A &lt;new&gt; &amp; growing union',(out/'index.html').read_text())
+            self.assertGreater(len(ET.parse(out/'updates.xml').findall('channel/item')),0)

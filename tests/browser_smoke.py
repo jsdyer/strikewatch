@@ -1,93 +1,71 @@
-"""Exercise the built starter at a project subpath in Chromium."""
+"""Exercise the built project, including nested URLs and the calendar file."""
 from functools import partial
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
-import shutil
-import tempfile
-import sys
-import threading
 from playwright.sync_api import sync_playwright
+import os, tempfile, threading, json,shutil
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
-from build import build
-
-
-class QuietHandler(SimpleHTTPRequestHandler):
-    def log_message(self, *args):
-        pass
-
-
-def main():
-    screenshots = ROOT / "browser-checks"
-    screenshots.mkdir(exist_ok=True)
-    with tempfile.TemporaryDirectory() as temporary:
-        shutil.copytree(ROOT / "dist", Path(temporary) / "example-tool")
-        example = Path(temporary) / "preset-fixture"
-        example.mkdir()
-        shutil.copytree(ROOT / "web", example / "web")
-        shutil.copytree(ROOT / "examples/common-pages", example / "common-pages")
-        for name in ("tool.json", "README.md"):
-            shutil.copyfile(ROOT / name, example / name)
-        build(example)
-        server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=temporary))
-        threading.Thread(target=server.serve_forever, daemon=True).start()
-        try:
-            with sync_playwright() as p:
-                browser = p.chromium.launch()
-                page = browser.new_page(viewport={"width": 1280, "height": 1000})
-                errors = []
-                page.on("pageerror", lambda error: errors.append(str(error)))
-                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
-                assert page.locator("#input").input_value() == "Halifax\nLangley\nHalifax\nVancouver"
-                assert page.locator("#output").input_value() == "Halifax\nLangley\nVancouver"
-                assert "1 duplicate removed" in page.locator("#status").inner_text()
-                page.locator("#input").fill('<img src=x onerror="alert(1)">\n<img src=x onerror="alert(1)">')
-                assert page.locator("#output").input_value() == '<img src=x onerror="alert(1)">'
-                assert page.locator("img").count() == 0
-                page.locator("#clear").click()
-                assert page.locator("#output").input_value() == ""
-                assert "Paste one item per line" in page.locator("#status").inner_text()
-                page.locator("#sample").click()
-                assert page.locator("#output").input_value() == "Halifax\nLangley\nVancouver"
-                page.screenshot(path=str(screenshots / "desktop.png"), full_page=True)
-                page.set_viewport_size({"width": 390, "height": 844})
-                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
-                assert page.locator("#input").bounding_box()["y"] < 844
-                assert page.locator("#output").input_value() == "Halifax\nLangley\nVancouver"
-                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
-                page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
-                page.goto(f"http://127.0.0.1:{server.server_port}/preset-fixture/dist/remove-duplicate-cities/")
-                assert page.locator("#output").input_value() == "Vancouver\nHalifax\nCharlottetown"
-                page.locator("#input").fill("Surrey\nSurrey\nOttawa")
-                assert page.locator("#output").input_value() == "Surrey\nOttawa"
-                page.get_by_role("button", name="Restore example").click()
-                assert page.locator("#output").input_value() == "Vancouver\nHalifax\nCharlottetown"
-                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
-                for mode in ("light", "dark"):
-                    page.emulate_media(color_scheme=mode)
-                    for theme in ("forest", "clay", "orchid", "lagoon", "cobalt"):
-                        ratios = page.evaluate("""theme => {
-                          document.documentElement.dataset.theme = theme;
-                          function luminance(rgb) {
-                            const values = rgb.match(/[0-9]+/g).slice(0,3).map(n => n/255)
-                              .map(c => c <= .04045 ? c/12.92 : ((c+.055)/1.055)**2.4);
-                            return .2126*values[0]+.7152*values[1]+.0722*values[2];
-                          }
-                          return [['body','body'],['#status','section'],['#input','#input'],['#sample','#sample']]
-                            .map(([fg,bg]) => {
-                              const a=luminance(getComputedStyle(document.querySelector(fg)).color);
-                              const b=luminance(getComputedStyle(document.querySelector(bg)).backgroundColor);
-                              return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
-                            });
-                        }""", theme)
-                        assert min(ratios) >= 4.5, (theme, mode, ratios)
-                assert not errors, errors
-                browser.close()
-            print("Browser checks passed: project subpath, sample, clear, safe text and mobile layout")
-        finally:
-            server.shutdown()
-
-
-if __name__ == "__main__":
-    main()
+ROOT=Path(__file__).resolve().parents[1]
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self,*args):pass
+def check():
+    with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
+        shutil.copytree(ROOT/'dist',Path(tmp)/'strikewatch')
+        server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=tmp))
+        threading.Thread(target=server.serve_forever,daemon=True).start()
+        base=f'http://127.0.0.1:{server.server_port}/strikewatch/'
+        shots=ROOT/'browser-checks';shots.mkdir(exist_ok=True)
+        b=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM'))
+        for w in [320,390,1280]:
+            p=b.new_page(viewport={'width':w,'height':880})
+            errors=[]
+            p.set_default_timeout(4500)
+            p.route('**/assets/tool-metrics.js',lambda r:r.fulfill(status=200,body=''))
+            p.on('pageerror',lambda err:errors.append(str(err)))
+            def clean():
+                assert not errors,errors
+                assert p.evaluate("document.documentElement.scrollWidth <= innerWidth"),(w,p.url)
+            p.goto(base)
+            assert 'Strike Watch Canada'==p.inner_text('h1')
+            clean()
+            p.screenshot(path=shots/f'home-{w}.png')
+            p.fill('#query','Montreal');assert p.locator('#montreal').is_visible()
+            p.fill('#query','<img onerror>');assert p.locator('#empty').is_visible()
+            p.click('#reset');p.select_option('#kind','vote');assert p.locator('#burlington-transit').is_visible()
+            p.locator('#burlington-transit>summary').click()
+            assert p.locator('#burlington-transit .action').is_visible()
+            clean()
+            p.click('#reset')
+            p.click('.cta')
+            p.wait_for_url('**/porter-airlines/#dates')
+            assert p.locator('#trip div').count()==2
+            p.fill('#back','2026-12-15')
+            assert 'on or after' in p.inner_text('#trip')
+            p.fill('#back','2026-12-17')
+            p.select_option('#airport','CYHZ');assert '8 pm' in p.inner_text('#local')
+            assert 'CYHZ' in p.locator('#pipes a').first.get_attribute('href')
+            clean()
+            p.screenshot(path=shots/f'dates-{w}.png')
+            p.click('.reminder summary')
+            with p.expect_download() as d:p.click('#save')
+            assert 'https://coolcode.ca/strikewatch/porter-airlines/' in d.value.path().read_text()
+            p.click('a[href*="contract=Porter"]');p.wait_for_url('**/*#calendar')
+            assert p.input_value('#employer')=='Porter'
+            assert p.locator('[data-contract]:visible').count()>=1
+            clean()
+            p.click('#clear')
+            if p.locator('#load').is_visible():
+                n=p.locator('[data-contract]:visible').count();p.click('#load')
+                assert p.locator('[data-contract]:visible').count()>n
+            p.goto(base+'#montreal')
+            assert p.locator('#montreal .inside').is_visible()
+            clean()
+            for sub in ('canada-post','westjet','federal-public-service'):
+                p.goto(base+sub+'/')
+                assert p.locator('section.entry').count()>=2
+                assert p.locator('link[rel=canonical]').get_attribute('href')=='https://coolcode.ca/strikewatch/'+sub+'/'
+                clean()
+            p.close()
+            print('Verified',w)
+        b.close();server.shutdown()
+if __name__=='__main__':check()
