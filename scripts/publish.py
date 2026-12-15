@@ -6,12 +6,15 @@ from zoneinfo import ZoneInfo
 EASTERN = ZoneInfo("America/Toronto")
 from html import escape as e
 import json
+from history_view import render_history
 import re
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 
 BASE = 'https://coolcode.ca/strikewatch/'
 PAGES = {
+    'history': ('history','Canadian strike history','Past Canadian strikes | Canada Post, airline and transit outcomes',
+                'Explore past Canadian strikes from Canada Post and Air Canada to local buses. See what stopped, when service returned and what changed for workers.'),
     'porter': ('porter-airlines','Porter Airlines strike update','Porter Airlines pilot strike update, dates and flight status',
                'When could Porter pilots strike? Check the notice time in Canada, compare outbound and return dates, and open Porter’s flight status and booking pages.'),
     'canada-post': ('canada-post','Canada Post strike updates','Canada Post strike updates and mail delivery alerts',
@@ -331,9 +334,18 @@ def publish(stage,template,tool,render):
             preset=dict(tool,title=name,description=desc,url=tool['url']+route)
             base='../'
             raw=re.sub('<title>.*?</title>',f'<title>{e(title)} · CoolCode</title>',template)
-            body=timing+detail(key,by,data,status,now)
+            if key=='history':
+                body, records = render_history(read('history'), link, BASE)
+                datasets.append(records)
+                raw=raw.replace('{{ASSET_PREFIX}}app.mjs','../history.mjs')
+                raw=raw.replace('</head>', '<link rel="stylesheet" href="../history.css">\n</head>')
+                raw=raw.replace('href="{{ASSET_PREFIX}}history/"','href="./" aria-current="page"')
+                raw=raw.replace('Skip to the service updates','Skip to strike history')
+                lead='See what stopped, how service returned and what changed for workers. <a href="#archive">Browse the cases ↓</a>'
+            else:
+                body=timing+detail(key,by,data,status,now)
+                lead=e(desc)
             body+='''<nav class="related" aria-label="Other watches"><a href="../#services">All Canadian service updates →</a><a href="../#calendar">Long-range contract calendar →</a></nav>'''
-            lead=e(desc)
         else:
             route=''
             base='./'

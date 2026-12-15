@@ -1,0 +1,831 @@
+{
+  "reviewed": "2026-12-15",
+  "cases": [
+    {
+      "id": "montreal-stm-2025",
+      "name": "Montréal STM",
+      "category": "Transit",
+      "place": "Montréal, Quebec",
+      "start": "2025-11-01",
+      "end": "2025-11-12",
+      "label": "Bus and métro strikes",
+      "title": "One day without buses or trains, then ten days of limited hours",
+      "disruption": "On November 1, drivers and métro operators joined maintenance workers on strike, shutting down STM bus and métro service. From November 2, riders could travel only during morning, afternoon and late-evening windows.",
+      "return": "The maintenance union called off its strike on November 11. All-day service returned in stages on November 12, with regular frequency scheduled for November 13.",
+      "outcome": "Maintenance workers were still negotiating when service returned. In April 2026, STM reported that 86% voted for the March agreement and its board also approved it.",
+      "takeaway": "A bus that runs for the morning commute may disappear at midday. Check the last departure for your trip home.",
+      "sources": [
+        [
+          "CityNews · November 1 shutdown",
+          "https://montreal.citynews.ca/2025/11/01/stm-bus-drivers-threaten-strike-nov-15-16/"
+        ],
+        [
+          "CityNews · November 2 service hours",
+          "https://montreal.citynews.ca/2025/11/02/stm-partial-transit-strike-maintenance-workers-day-2/"
+        ],
+        [
+          "STM · service restart (French)",
+          "https://www.stm.info/salle-de-presse/communiques-et-nouvelles/fin-de-la-greve-du-syndicat-de-l-entretien-reprise-graduelle-du-service-des-mercredi"
+        ],
+        [
+          "STM · April 2026 ratification",
+          "https://www.stm.info/en/press-room/press-releases-and-news/les-membres-du-syndicat-d-entretien-de-la-stm-adoptent-leur-entente"
+        ]
+      ],
+      "milestone": "All-day service resumed"
+    },
+    {
+      "id": "alberta-teachers-2025",
+      "name": "Alberta schools",
+      "category": "Public services",
+      "place": "Alberta",
+      "start": "2025-10-06",
+      "end": "2025-10-29",
+      "label": "Teachers’ strike",
+      "title": "Classes resumed in October, but January exams were cancelled",
+      "disruption": "Teachers in public, separate and francophone schools walked out across Alberta on October 6. Families had to find daytime care while schools were closed.",
+      "return": "The province passed the Back to School Act, ordering teachers back to work. Students returned on October 29.",
+      "outcome": "The law imposed contract terms through August 2028. To give classes more time to catch up, Alberta cancelled the January 2026 diploma exams and Grade 9 provincial tests.",
+      "takeaway": "Check the exam calendar separately from the school reopening notice, especially if you are graduating.",
+      "sources": [
+        [
+          "Alberta Teachers’ Association · Walkout",
+          "https://teachers.ab.ca/news/alberta-teachers-take-historic-stand-strike"
+        ],
+        [
+          "Alberta Teachers’ Association · Imposed terms",
+          "https://teachers.ab.ca/news/breaking-down-imposed-settlement"
+        ],
+        [
+          "Alberta · School reopening and family support",
+          "https://www.alberta.ca/parent-supports-during-school-closure"
+        ],
+        [
+          "Alberta · Diploma exam changes",
+          "https://www.alberta.ca/diploma-exams-overview"
+        ]
+      ],
+      "milestone": "Students returned"
+    },
+    {
+      "id": "canada-post-2025",
+      "name": "Canada Post",
+      "category": "Mail",
+      "place": "Canada",
+      "start": "2025-09-25",
+      "end": "2025-10-11",
+      "label": "National strike, then rotating strikes",
+      "title": "Local strikes continued for nearly six weeks after the shutdown",
+      "disruption": "On September 25, the Canadian Union of Postal Workers (CUPW) began a nationwide strike. Letters and parcels already in the network stopped moving.",
+      "return": "On October 11, the union switched to rotating strikes and employees began returning. Canada Post kept parcel delivery guarantees suspended while facilities reopened.",
+      "outcome": "On November 21 the two sides reached agreements in principle and suspended all strike and lockout activity. On June 1, 2026, Canada Post announced that urban workers and rural and suburban mail carriers had approved separate agreements running through January 31, 2029.",
+      "takeaway": "Even if your local post office is open, a strike at a sorting plant along the route can hold up your parcel.",
+      "sources": [
+        [
+          "Canada Post · National shutdown and phased restart",
+          "https://www.canadapost-postescanada.ca/cpc/en/our-company/news-and-media/corporate-news/negotiations/2025-10-10-customers-should-expect-delays-as-cupw-moves-to-rotating-strikes"
+        ],
+        [
+          "Canada Post · November 21 suspension",
+          "https://www.canadapost-postescanada.ca/cpc/en/our-company/news-and-media/corporate-news/negotiations/2025-11-21-an-update-on-negotiations"
+        ],
+        [
+          "Canada Post · Ratification and contract dates",
+          "https://www.canadapost-postescanada.ca/cpc/en/our-company/news-and-media/corporate-news/news-release/2026-06-01-canada-post-cupw-represented-employees-vote-to-accept-tentative-agreements"
+        ]
+      ],
+      "milestone": "Rotating strikes began"
+    },
+    {
+      "id": "air-canada-2025",
+      "name": "Air Canada",
+      "category": "Flights",
+      "place": "Canada",
+      "start": "2025-08-16",
+      "end": "2025-08-19",
+      "label": "Flight attendant strike",
+      "title": "Flights resumed in August. The pay dispute lasted until February.",
+      "disruption": "A strike by CUPE flight attendants grounded Air Canada and Air Canada Rouge on August 16. Air Canada Express flights operated by Jazz and PAL kept flying.",
+      "return": "A mediated deal brought crews back on August 19. Among the first departures were Toronto to Tokyo, Vancouver to Los Angeles and Montréal to Toronto.",
+      "outcome": "Flight attendants rejected the proposed wages in September. The other terms stood, including pay for work on the ground. An arbitrator settled wages on February 17, 2026, completing the four-year agreement.",
+      "takeaway": "One Air Canada booking could include an Express flight that ran and a connecting flight that was cancelled. Check who operates each leg.",
+      "sources": [
+        [
+          "Air Canada · Which flights stopped",
+          "https://www.aircanada.com/media/air-canada-and-air-canada-rouge-operations-remain-suspended-pending-outcome-of-cirb-process/"
+        ],
+        [
+          "Air Canada · Mediated agreement",
+          "https://www.aircanada.com/media/air-canada-to-gradually-resume-service-today-after-reaching-a-mediated-settlement-with-its-flight-attendant-union/"
+        ],
+        [
+          "Air Canada · First departures",
+          "https://www.aircanada.com/media/getting-planes-back-in-the-skies-getting-canadians-moving/"
+        ],
+        [
+          "CUPE · Wage vote and arbitration",
+          "https://cupe.ca/cupe-enters-arbitration-flight-attendant-wages-air-canada"
+        ],
+        [
+          "Air Canada · Final wage decision",
+          "https://www.aircanada.com/ca/en/aco/home/information-supporting-air-canada-cabin-crew.html"
+        ]
+      ],
+      "milestone": "Flights resumed"
+    },
+    {
+      "id": "canada-post-2024",
+      "name": "Canada Post",
+      "category": "Mail",
+      "place": "Canada",
+      "start": "2024-11-15",
+      "end": "2024-12-17",
+      "label": "National strike",
+      "title": "Mail started moving before Christmas. Parcel guarantees returned in January.",
+      "disruption": "Postal workers walked out nationwide on November 15. The 32-day strike stranded holiday mail and parcels in the network.",
+      "return": "The Canada Industrial Relations Board ordered a return on December 17. Canada Post spent the first two days restarting facilities and working through the backlog before taking new commercial shipments on December 19.",
+      "outcome": "The board extended the existing agreements to May 22, 2025. Domestic parcel guarantees applied again to new shipments from January 6, 2025, while some letter mail still faced delays. The same negotiations led to another national strike in September 2025 and agreements approved in 2026.",
+      "takeaway": "Check the date when a new parcel qualifies for a delivery guarantee before relying on a holiday deadline.",
+      "sources": [
+        [
+          "Canada Post · Labour board order",
+          "https://www.canadapost-postescanada.ca/cpc/en/our-company/news-and-media/corporate-news/negotiations/2024-12-16-cupw-negotiations-postal-operations-to-resume-on-tuesday-december-17-following-cirb-ruling"
+        ],
+        [
+          "Canada Post · Christmas pickup and delivery schedule",
+          "https://www.canadapost-postescanada.ca/cpc/en/our-company/news-and-media/corporate-news/negotiations/2024-12-16-resuming-operations-important-information-for-customers"
+        ],
+        [
+          "Canada Post · January 6 parcel guarantees",
+          "https://www.canadapost-postescanada.ca/cpc/en/our-company/news-and-media/corporate-news/negotiations/2025-01-07-canada-post-back-to-full-service-levels-for-domestic-parcels"
+        ],
+        [
+          "Canada Post · The next national strike",
+          "https://www.canadapost-postescanada.ca/cpc/en/our-company/news-and-media/corporate-news/negotiations/2025-10-10-customers-should-expect-delays-as-cupw-moves-to-rotating-strikes"
+        ],
+        [
+          "Canada Post · 2026 ratification",
+          "https://www.canadapost-postescanada.ca/cpc/en/our-company/news-and-media/corporate-news/news-release/2026-06-01-canada-post-cupw-represented-employees-vote-to-accept-tentative-agreements"
+        ]
+      ],
+      "milestone": "Operations restarted"
+    },
+    {
+      "id": "westjet-2024",
+      "name": "WestJet",
+      "category": "Flights",
+      "place": "Canada",
+      "start": "2024-06-28",
+      "end": "2024-06-30",
+      "label": "Aircraft mechanics strike",
+      "title": "The strike ended June 30. WestJet cancelled 295 Canada Day flights.",
+      "disruption": "Aircraft maintenance workers walked out on June 28, just before the Canada Day long weekend. WestJet parked 130 aircraft at 13 airports across Canada.",
+      "return": "A tentative agreement ended the strike at 10:30 pm Mountain time on June 30. Crews and aircraft still had to get back into position.",
+      "outcome": "WestJet reported stable operations by July 3. On July 12, workers ratified their first collective agreement with WestJet, a five-year deal.",
+      "takeaway": "More than a third of the 1,171 cancellations WestJet listed were for flights scheduled after the strike ended, including 295 on July 1 alone.",
+      "sources": [
+        [
+          "WestJet · Start of the walkout",
+          "https://www.westjet.com/en-ca/news/2024/westjet-outraged-amfa-is-commencing-strike-despite-minister-s-or"
+        ],
+        [
+          "WestJet · End of the strike",
+          "https://www.westjet.com/en-ca/news/2024/westjet-confirms-end-to-amfa-strike"
+        ],
+        [
+          "WestJet · Daily cancellation counts",
+          "https://www.westjet.com/news/2024/service-update--westjet-works-to-restore-full-operations-followi"
+        ],
+        [
+          "WestJet · First contract ratified",
+          "https://www.newswire.ca/news-releases/westjet-and-amfa-agreement-ratified-837290766.html"
+        ]
+      ],
+      "milestone": "Strike ended",
+      "chart": {
+        "asOf": "2024-07-03",
+        "first": "2024-06-27",
+        "counts": [
+          18,
+          25,
+          284,
+          432,
+          295,
+          79,
+          30,
+          8
+        ],
+        "total": 1171,
+        "source": "https://www.westjet.com/news/2024/service-update--westjet-works-to-restore-full-operations-followi"
+      }
+    },
+    {
+      "id": "metro-vancouver-2024",
+      "name": "Metro Vancouver buses and SeaBus",
+      "category": "Transit",
+      "place": "Metro Vancouver, British Columbia",
+      "start": "2024-01-22",
+      "end": "2024-01-24",
+      "label": "Transit supervisors’ strike",
+      "title": "Supervisors walked out for 48 hours while SkyTrain kept running",
+      "disruption": "A walkout by Coast Mountain Bus Company supervisors stopped the company’s buses and SeaBus. TransLink estimated that nearly 300,000 people relied on those services each day.",
+      "return": "Regular routes restarted early on January 24. NightBus riders had to wait until that evening.",
+      "outcome": "The shutdown ended before the contract dispute did. In February, the company and CUPE Local 4500 both approved a three-year deal after special mediator Vince Ready recommended terms.",
+      "takeaway": "SkyTrain and West Vancouver’s Blue Bus stayed available. Check which company runs each leg of a TransLink trip.",
+      "sources": [
+        [
+          "TransLink · affected routes and alternatives",
+          "https://www.translink.ca/news/2024/january/statement%20from%20translink%20ceo%20kevin%20quinn"
+        ],
+        [
+          "Global News · January 24 restart",
+          "https://globalnews.ca/news/10246736/metro-vancouver-bus-services-resumed-special-mediator/"
+        ],
+        [
+          "CUPE BC · February agreement",
+          "https://www.cupe.bc.ca/2024/02/06/cupe-4500-ratifies-collective-agreement/"
+        ]
+      ],
+      "milestone": "Service restarted"
+    },
+    {
+      "id": "st-lawrence-seaway-2023",
+      "name": "St. Lawrence Seaway",
+      "category": "Rail & ports",
+      "place": "Ontario and Quebec",
+      "start": "2023-10-22",
+      "end": "2023-10-30",
+      "label": "Seaway workers’ strike",
+      "title": "Nearly 100 ships were waiting when the Seaway reopened",
+      "disruption": "A walkout by 360 workers halted traffic through the Seaway for eight days. The Chamber of Marine Commerce counted nearly 100 ships waiting across the Great Lakes and St. Lawrence River on the morning shipping resumed.",
+      "return": "Negotiators reached a tentative deal on October 29. Ships began moving at 7 am on October 30 as crews worked through the queue.",
+      "outcome": "On November 2, Unifor announced that both groups had approved three-year agreements. The terms included annual raises of 5%, 4% and 4%, plus a $2,000 signing bonus.",
+      "takeaway": "For a delivery estimate after a closure, check where your vessel is in the queue for the locks.",
+      "sources": [
+        [
+          "Seaway Management Corporation · Reopening plan (PDF)",
+          "https://greatlakes-seaway.com/wp-content/uploads/2023/10/SLSMC_Press_Release_231029_Resolution_EN.pdf"
+        ],
+        [
+          "Global News · Ships waiting on October 30",
+          "https://globalnews.ca/news/10057814/st-lawrence-seaway-strike-ends/"
+        ],
+        [
+          "Seaway Management Corporation · Restart and ratification (PDF)",
+          "https://greatlakes-seaway.com/wp-content/uploads/2023/11/SLSMC_Press_Release_231102_retification_EN.pdf"
+        ],
+        [
+          "Unifor · Vote results and contract terms",
+          "https://www.unifor.org/news/all-news/st-lawrence-seaway-members-vote-favour-new-collective-agreements"
+        ]
+      ],
+      "milestone": "Shipping resumed"
+    },
+    {
+      "id": "bc-ports-2023",
+      "name": "B.C. ports",
+      "category": "Rail & ports",
+      "place": "Vancouver, Prince Rupert and other British Columbia ports",
+      "start": "2023-07-01",
+      "end": "2023-07-13",
+      "label": "Longshore workers’ strike",
+      "title": "The first deal got crews back to work, then fell apart",
+      "disruption": "About 7,400 longshore workers walked out on Canada Day. Container shipments stalled, but bulk grain terminals kept operating.",
+      "return": "Crews returned on July 13 after negotiators reached a tentative deal. The union’s negotiating caucus rejected it on July 18 and workers briefly walked out again.",
+      "outcome": "Members rejected a revised offer on July 28. After further mediation, a new agreement won 74.7% support in the August 4 vote.",
+      "takeaway": "If a port reopens on a tentative deal, watch the union vote before counting on uninterrupted service.",
+      "sources": [
+        [
+          "Agriculture and Agri-Food Canada · Port impacts, Annex B",
+          "https://agriculture.canada.ca/en/department/transparency/briefing-documents/book-1-key-files-hot-issues"
+        ],
+        [
+          "CityNews Vancouver · The second walkout",
+          "https://vancouver.citynews.ca/2023/07/19/bc-port-workers-strike-notice-2/"
+        ],
+        [
+          "Federal industrial inquiry · Negotiations and final vote",
+          "https://www.canada.ca/en/employment-social-development/programs/labour-relations/reports/industrial-inquiry-commission-longshoring-west-coast-ports.html"
+        ]
+      ],
+      "milestone": "First crews returned"
+    },
+    {
+      "id": "psac-2023",
+      "name": "Federal public service",
+      "category": "Public services",
+      "place": "Canada",
+      "start": "2023-04-19",
+      "end": "2023-05-01",
+      "label": "Treasury Board strike",
+      "title": "Passport applications still arrived while routine processing stopped",
+      "disruption": "The Public Service Alliance of Canada (PSAC) called a strike on April 19. Service Canada received about 27,900 passport applications during the disruption, while processing was limited to emergencies and humanitarian cases.",
+      "return": "Tentative agreements for four Treasury Board groups brought workers back from May 1. Service Canada gave priority to urgent travel as regular processing resumed.",
+      "outcome": "Members ratified the agreements and the government confirmed its approval on June 23. The Canada Revenue Agency had a separate negotiation and reached its own tentative deal on May 3.",
+      "takeaway": "Service Canada told people who applied during the strike to check the status of their application and avoid submitting a duplicate.",
+      "sources": [
+        [
+          "Treasury Board · Strike dates and separate CRA talks",
+          "https://www.canada.ca/en/treasury-board-secretariat/corporate/transparency/briefing-documents-treasury-board-canada-secretariat/parliamentary-committee/oggo-main-estimates-2023-2024-supplementary-estimates-a-2023-24-may-31-2023.html"
+        ],
+        [
+          "Service Canada · What happened to passport applications",
+          "https://www.canada.ca/en/employment-social-development/news/2023/05/government-of-canada-outlines-resumption-of-passport-services-for-canadians-following-public-service-labour-disruption.html"
+        ],
+        [
+          "PSAC · Return to work",
+          "https://psacunion.ca/psac-has-reached-tentative-agreement-pa-sv-tc-and"
+        ],
+        [
+          "Treasury Board · Final approvals",
+          "https://www.canada.ca/en/treasury-board-secretariat/news/2023/06/government-of-canada-approves-8-collective-agreements-representing-138000-public-service-employees.html"
+        ]
+      ],
+      "milestone": "Workers returned"
+    },
+    {
+      "id": "fraser-valley-2023",
+      "name": "Fraser Valley buses",
+      "category": "Transit",
+      "place": "Fraser Valley, British Columbia",
+      "start": "2023-03-20",
+      "end": "2023-08-06",
+      "label": "Bus strike",
+      "title": "Riders waited 16 more days after workers approved a deal",
+      "disruption": "Drivers and mechanics walked out on March 20. Regular bus service stopped in Abbotsford, Mission, Chilliwack, Agassiz, Harrison and Hope.",
+      "return": "Workers voted to end the strike on July 21. The operator checked more than 100 buses before service resumed on August 6, with free rides for the rest of August.",
+      "outcome": "The six-year agreement introduced a pension plan. CUPE Local 561 said it also narrowed the pay gap with other transit workers in the region.",
+      "takeaway": "When buses have sat idle for months, check the operator’s restart date before giving up a backup ride.",
+      "sources": [
+        [
+          "BC Chamber of Commerce · shutdown and reopening dates",
+          "https://bcchamber.org/policy-search/protecting-public-transit-bc-essential-service-2024"
+        ],
+        [
+          "CUPE BC · July 21 vote",
+          "https://www.cupe.bc.ca/2023/07/21/cupe-561-members-ratify-contract-with-first-transit-ending-fraser-valley-transit-strike/"
+        ],
+        [
+          "Global News · communities and fleet checks",
+          "https://globalnews.ca/news/9863237/fraser-valley-transit-strike-ends/"
+        ]
+      ],
+      "milestone": "Buses returned"
+    },
+    {
+      "id": "ontario-education-2022",
+      "name": "Ontario school support staff",
+      "category": "Public services",
+      "place": "Ontario",
+      "start": "2022-11-04",
+      "end": "2022-11-08",
+      "label": "Education workers’ walkout",
+      "title": "Schools reopened while bargaining continued",
+      "disruption": "CUPE education workers, including custodians and educational assistants, walked out on Friday, November 4 and Monday, November 7 to protest a law imposing a contract. Some boards switched to learning from home.",
+      "return": "After the province promised to repeal Bill 28, workers returned on November 8. The Catholic District School Board of Eastern Ontario resumed in-person classes and school bus service that day.",
+      "outcome": "Ontario repealed the law on November 14. Workers ratified a four-year agreement on December 5 that raised hourly pay by $1 each year.",
+      "takeaway": "A school can close when support staff walk out even if teachers are available, so check your board’s plan for classes and buses.",
+      "sources": [
+        [
+          "Global News · The two walkout days",
+          "https://globalnews.ca/news/9301782/cupe-education-workers-pay-missed-days-political-protest/"
+        ],
+        [
+          "Eastern Ontario Catholic school board · Reopening and buses",
+          "https://www.cdsbeo.on.ca/cupe/"
+        ],
+        [
+          "CUPE · Repeal and ratification (PDF)",
+          "https://cupe.ca/sites/default/files/report_national_president_2022_12_13-15.pdf#page=6"
+        ]
+      ],
+      "milestone": "Schools reopened"
+    },
+    {
+      "id": "cn-rail-2019",
+      "name": "CN Rail",
+      "category": "Rail & ports",
+      "place": "Canada",
+      "start": "2019-11-19",
+      "end": "2019-11-26",
+      "label": "Freight rail strike",
+      "title": "Quebec rationed propane as freight trains slowed",
+      "disruption": "CN said its network ran at roughly 10% of capacity during an eight-day strike by 3,200 conductors and yard workers. Quebec rationed propane used to dry crops and heat hospitals and care homes.",
+      "return": "A tentative deal let crews return on the afternoon of November 26. Yard shifts restarted the following morning, but Prairie farmers still faced a grain backlog in December.",
+      "outcome": "On January 31, 2020, the Teamsters reported 91.3% approval for a three-year agreement. It strengthened the right of fatigued workers to stop for rest after long shifts.",
+      "takeaway": "If you heat with propane, a rail dispute is a reason to check local stocks and your next confirmed delivery.",
+      "sources": [
+        [
+          "Global News · Return to work and yard shifts",
+          "https://globalnews.ca/news/6218375/cn-rail-strike-tentative-agreement/"
+        ],
+        [
+          "The Canadian Press via Global News · Rail capacity and grain backlog",
+          "https://globalnews.ca/news/6322711/grain-backlog-cn-rail-normal-service-strike/"
+        ],
+        [
+          "The Canadian Press via CityNews · Propane and grain",
+          "https://vancouver.citynews.ca/2019/11/29/cn-ramps-up-rail-service-as-propane-grain-industries-demand-priority/"
+        ],
+        [
+          "Teamsters Canada · Ratification and rest provisions",
+          "https://teamsters.ca/blog/2020/01/31/teamsters-at-cn-ratify-new-3-year-contract/"
+        ]
+      ],
+      "milestone": "First crews returned"
+    },
+    {
+      "id": "canada-post-2018",
+      "name": "Canada Post",
+      "category": "Mail",
+      "place": "Canada",
+      "start": "2018-10-22",
+      "end": "2018-11-27",
+      "label": "Rotating strikes",
+      "title": "Parcel backlogs outlasted the rotating strikes",
+      "disruption": "Starting October 22, postal workers walked out in different locations at different times. Parcels piled up unevenly across Canada as holiday orders arrived.",
+      "return": "Federal legislation ended the strikes at noon Eastern on November 27. By December 10, Canada Post was moving parcels between cities to clear bottlenecks and still warned of unpredictable delivery into January.",
+      "outcome": "Negotiations continued after the strikes ended. On June 11, 2020, an arbitrator issued a decision setting four-year contracts for both urban workers and rural and suburban carriers, with pay increases dating back to 2018.",
+      "takeaway": "In December, Canada Post expected to catch up on holiday letters before Christmas but could give no such assurance for parcels.",
+      "sources": [
+        [
+          "Canada Post · 2018 strike dates",
+          "https://www.canadapost-postescanada.ca/cpc/en/our-company/financial-and-sustainability-reports/2018-annual-report.page"
+        ],
+        [
+          "Labour minister · Return to work under Bill C-89",
+          "https://www.canada.ca/en/employment-social-development/news/2018/11/statement-by-the-honourable-patty-hajdu-minister-of-employment-workforce-development-and-labour1.html"
+        ],
+        [
+          "Canada Post · December 10 backlog report",
+          "https://www.canadapost-postescanada.ca/cpc/en/our-company/news-and-media/corporate-news/news-release/2018-12-10-canada-post-provides-holiday-delivery-service-update"
+        ],
+        [
+          "Canada Post · June 2020 arbitration outcome (PDF)",
+          "https://www.canadapost-postescanada.ca/cpc/doc/en/aboutus/financialreports/2020_Q2_report_en.pdf#page=12"
+        ]
+      ],
+      "milestone": "Rotating strikes ended"
+    },
+    {
+      "id": "bc-teachers-2014",
+      "name": "B.C. public schools",
+      "category": "Public services",
+      "place": "British Columbia",
+      "start": "2014-06-17",
+      "end": "2014-09-22",
+      "label": "Teachers’ strike",
+      "title": "The first day of school moved from September 2 to September 22",
+      "disruption": "After rotating walkouts in May, teachers began a full strike on June 17. It cut the school year short and carried through summer break past the planned September 2 opening.",
+      "return": "Teachers voted to accept a mediated deal on September 18 and returned to prepare classrooms the next day. Students came back on Monday, September 22.",
+      "outcome": "The two sides reached a six-year agreement with help from mediator Vince Ready.",
+      "takeaway": "Families needed the date students could come back, which was three days after staff returned.",
+      "sources": [
+        [
+          "Arbitration decision · Strike timeline and classroom return (PDF)",
+          "https://bcpsea.bc.ca/wp-content/uploads/2016/A-34-2016.pdf#page=3"
+        ],
+        [
+          "B.C. government · Six-year deal",
+          "https://news.gov.bc.ca/stories/teacher-bargaining-information"
+        ],
+        [
+          "School employers · Staff and student dates (PDF)",
+          "https://bcpsea.bc.ca/wp-content/uploads/documents/20141008_032150433_No%202014-07%20For%20the%20Record%20Teachers%27%20Pay%20for%20September-October%206%202014.pdf#page=1"
+        ]
+      ],
+      "milestone": "Students returned"
+    },
+    {
+      "id": "porter-fbo-2013",
+      "name": "Porter ground services",
+      "category": "Flights",
+      "place": "Billy Bishop Toronto City Airport, Ontario",
+      "start": "2013-01-10",
+      "end": "2013-06-24",
+      "label": "Refuelling and customer service strike",
+      "title": "Five months on strike while Porter flights kept running",
+      "disruption": "On January 10, 22 workers at Porter FBO, the company that supplied fuel at Toronto’s island airport, went on strike. Porter said its flights continued throughout the dispute.",
+      "return": "The strike ended when members approved a deal on June 24. That date marks the vote, since there was no airline schedule to restart.",
+      "outcome": "The first contract won support from 85% of voters. The union reported lump-sum payments and changes to scheduling.",
+      "takeaway": "This was a dispute with a ground services company. Its effect on flights tells us little about what a Porter Airlines pilot strike would do.",
+      "sources": [
+        [
+          "Porter · Staffing during the strike",
+          "https://www.newswire.ca/news-releases/statement-regarding-porter-fbo-limited-strike-511812281.html"
+        ],
+        [
+          "The Canadian Press · Vote, terms and flight service",
+          "https://infonews.ca/news/362400/porter-subsidiary-reaches-contract-agreement-with-striking-employees/"
+        ],
+        [
+          "Porter FBO · Contract announcement",
+          "https://www.newswire.ca/news-releases/porter-fbo-limited-and-cope-reach-contract-agreement-512639381.html"
+        ]
+      ],
+      "milestone": "Contract approved"
+    },
+    {
+      "id": "halifax-transit-2012",
+      "name": "Halifax Metro Transit",
+      "category": "Transit",
+      "place": "Halifax, Nova Scotia",
+      "start": "2012-02-02",
+      "end": "2012-03-15",
+      "label": "Bus and ferry strike",
+      "title": "Ferries, buses and accessible service had different restart dates",
+      "disruption": "A February 2 walkout left Halifax commuters without regular buses and harbour ferries for six weeks.",
+      "return": "After workers and council approved a deal on March 13, Halifax scheduled ferries to return on March 15, buses on March 16 and full Access-A-Bus service on March 19.",
+      "outcome": "The parties settled on a five-year agreement. The city offered free transit from March 16 to 31 and honoured February passes in April.",
+      "takeaway": "Check the timetable for the service you use and hold on to your pass in case the agency extends it.",
+      "sources": [
+        [
+          "Halifax council · dates and free fares (PDF)",
+          "https://legacycontent.halifax.ca/council/agendasc/documents/121030ca1013.pdf#page=2"
+        ],
+        [
+          "CityNews · votes and restart plan",
+          "https://halifax.citynews.ca/2012/03/14/done-deal-council-vote-ends-transit-strike/"
+        ],
+        [
+          "Government of Canada · contract summary",
+          "https://negotech.service.canada.ca/eng/summaries/11/1196005s.html"
+        ]
+      ],
+      "milestone": "Scheduled ferry restart"
+    },
+    {
+      "id": "canada-post-2011",
+      "name": "Canada Post",
+      "category": "Mail",
+      "place": "Canada",
+      "start": "2011-06-02",
+      "end": "2011-06-27",
+      "label": "Rotating strikes and lockout",
+      "title": "A lockout turned local walkouts into a national stoppage",
+      "disruption": "The Canadian Union of Postal Workers began rotating strikes on June 2. On June 14, Canada Post locked out urban postal workers across the country and suspended operations.",
+      "return": "After Parliament passed back-to-work legislation, Canada Post restarted operations on June 27. It told households to expect the first deliveries on June 28, as closed post offices began reopening.",
+      "outcome": "The parties negotiated new agreements in October 2012. Members ratified them in December, and the new terms took effect December 21, about 18 months after work resumed.",
+      "takeaway": "The first day back was a processing day. Households had to wait at least another day for regular delivery to restart.",
+      "sources": [
+        [
+          "Canada Post · 2011 strike and lockout chronology (PDF)",
+          "https://www.canadapost-postescanada.ca/cpc/doc/en/aboutus/financialreports/2011_AR_complete_en.pdf#page=124"
+        ],
+        [
+          "Canada Post · June 14 shutdown",
+          "https://www.canada.ca/en/news/archive/2011/06/canada-post-forced-shut-down-urban-operations-nationwide.html"
+        ],
+        [
+          "Canada Post · First deliveries after Bill C-6",
+          "https://www.canadapost-postescanada.ca/cpc/en/our-company/news-and-media/corporate-news/news-release/2011-06-26-canada-post-to-resume-operations-monday-june-27canadians-can-expect-to-start-receiving-mail-on-tuesday"
+        ],
+        [
+          "Canada Post · December 2012 agreements",
+          "https://www.canadapost-postescanada.ca/cpc/en/our-company/news-and-media/corporate-news/news-release/2012-12-20-canada-post-pleased-that-employees-vote-in-favour-of-collective-agreements"
+        ]
+      ],
+      "milestone": "Processing restarted"
+    },
+    {
+      "id": "via-rail-2009",
+      "name": "VIA Rail",
+      "category": "Rail & ports",
+      "place": "Canada",
+      "start": "2009-07-24",
+      "end": "2009-07-26",
+      "label": "Locomotive engineers’ strike",
+      "title": "Trains returned in July and the contract followed in December",
+      "disruption": "A Friday noon walkout by locomotive engineers and yardmasters stopped VIA passenger trains across Canada for two days in the summer travel season.",
+      "return": "VIA and the Teamsters agreed to let an arbitrator settle the remaining issues. VIA announced a restart late Sunday, July 26, with full service on most routes expected Monday morning.",
+      "outcome": "The parties signed the agreement based on the arbitrator’s decision in December. For passengers, VIA offered a short sale with 60% off regular adult economy fares across Canada.",
+      "takeaway": "The first trains back on Sunday covered only part of the schedule. Check the first departure on your own route before heading to the station.",
+      "sources": [
+        [
+          "VIA Rail · Strike and restart schedule",
+          "https://media.viarail.ca/en/press-releases/2009/26-july-2009-via-train-services-to-resume-late-sunday"
+        ],
+        [
+          "VIA Rail · 2009 annual report on the final agreement (PDF)",
+          "https://media.viarail.ca/sites/default/files/publications/EN-rapport-annuel-2009.pdf#page=26"
+        ],
+        [
+          "VIA Rail · Passenger fare offer",
+          "https://media.viarail.ca/en/press-releases/2009/26-july-2009-via-apologizes-to-customers-major-promotion"
+        ]
+      ],
+      "milestone": "Restart announced"
+    },
+    {
+      "id": "toronto-garbage-2009",
+      "name": "Toronto garbage collection",
+      "category": "Public services",
+      "place": "Toronto, Ontario",
+      "start": "2009-06-22",
+      "end": "2009-08-04",
+      "label": "Municipal workers’ strike",
+      "title": "The strike ended in July, but curbside pickup waited until August",
+      "disruption": "A 39-day strike by Toronto municipal workers halted city-run garbage collection. Residents stored waste at home or hauled it to temporary dump sites.",
+      "return": "The strike ended on July 30. Residential collection started again on August 4, with some streets due for recycling and green bins before garbage.",
+      "outcome": "City council ratified three-year agreements with Locals 79 and 416 on July 31. The city temporarily lifted pickup limits through August 28 so households could clear the backlog.",
+      "takeaway": "Check which bin goes out first, because on some streets garbage bags stayed behind after the first truck came through.",
+      "sources": [
+        [
+          "City of Toronto · Strike dates (PDF)",
+          "https://www.toronto.ca/legdocs/mmis/2009/ex/bgrd/backgroundfile-23752.pdf#page=2"
+        ],
+        [
+          "Toronto council · Contract approvals",
+          "https://www.toronto.ca/legdocs/mmis/2009/cc/minutes/2009-07-31-cc39-mn.htm"
+        ],
+        [
+          "Global News · First residential pickups",
+          "https://globalnews.ca/news/76782/calendar-confusion-upsets-residents-as-garbage-pickup-resumes/"
+        ],
+        [
+          "CityNews · End of unlimited collection",
+          "https://toronto.citynews.ca/2009/08/31/after-the-strike-unlimited-garbage-pick-up-ends/"
+        ]
+      ],
+      "milestone": "Curbside pickup restarted"
+    },
+    {
+      "id": "ottawa-oc-transpo-2008",
+      "name": "Ottawa OC Transpo buses",
+      "category": "Transit",
+      "place": "Ottawa, Ontario",
+      "start": "2008-12-10",
+      "end": "2009-02-07",
+      "label": "Winter bus strike",
+      "title": "The strike ended in January. Some routes waited until March.",
+      "disruption": "A strike by OC Transpo bus drivers, mechanics and other staff halted regular bus service on December 10. Winter weather took a toll on the parked fleet.",
+      "return": "The parties announced an agreement to end the strike on January 29. Buses began rolling again on February 7, and every bus route had service by March 16.",
+      "outcome": "The city and union jointly requested binding arbitration. In July 2011, the arbitrator upheld the city’s power to set drivers’ schedules. The union said the rules also limited shift lengths.",
+      "takeaway": "Look up your own route during a phased restart. A citywide announcement can precede your first bus by weeks.",
+      "sources": [
+        [
+          "OC Transpo · 2009 service report (PDF)",
+          "https://app06.ottawa.ca/calendar/ottawa/citycouncil/tc/2010/06-16/01a%20-%20ACS2010-ICS-TRA-0007%20DOCUMENT%201%20English.pdf#page=2"
+        ],
+        [
+          "Government of Canada · federal arbitrator appointed",
+          "https://www.canada.ca/en/news/archive/2009/02/minister-labour-appoints-arbitrator-oc-transpo-dispute.html"
+        ],
+        [
+          "House of Commons · January 30 debate on the strike",
+          "https://www.ourcommons.ca/DocumentViewer/en/40-2/house/sitting-5/hansard"
+        ],
+        [
+          "Canadian HR Reporter · scheduling decision",
+          "https://www.hrreporter.com/chrr-plus/labour-relations/arbitrator-upholds-ottawas-position-on-transit-agreement/289422"
+        ]
+      ],
+      "milestone": "First buses returned"
+    },
+    {
+      "id": "toronto-ttc-2008",
+      "name": "Toronto TTC",
+      "category": "Transit",
+      "place": "Toronto, Ontario",
+      "start": "2008-04-26",
+      "end": "2008-04-27",
+      "label": "Weekend transit strike",
+      "title": "A tentative deal fell through and service stopped at midnight",
+      "disruption": "Negotiators reached a tentative agreement on April 20. After members of ATU Local 113 rejected it, Toronto’s transit system shut down just after midnight on Saturday, April 26.",
+      "return": "Ontario passed back-to-work legislation on Sunday, April 27. TTC service resumed by 5 pm that day.",
+      "outcome": "An arbitrator settled the contract in October. The three-year award kept the original deal’s annual 3% raises and added ten cents an hour for skilled trades workers.",
+      "takeaway": "Check whether members have approved a tentative deal before assuming the risk of a shutdown has passed.",
+      "sources": [
+        [
+          "City of Toronto · strike timeline (PDF)",
+          "https://www.toronto.ca/legdocs/mmis/2008/ex/bgrd/backgroundfile-15956.pdf#page=2"
+        ],
+        [
+          "TTC · service restart and arbitration award",
+          "https://www.ttc.ca/news/2008/October/Three-year-agreement-between-TTC-unions-announced"
+        ]
+      ],
+      "milestone": "Service restarted"
+    },
+    {
+      "id": "air-canada-1998",
+      "name": "Air Canada",
+      "category": "Flights",
+      "place": "Canada",
+      "start": "1998-09-02",
+      "end": "1998-09-14",
+      "label": "Pilot strike",
+      "title": "Air Canada grounded its flights worldwide before Labour Day",
+      "disruption": "Air Canada pilots walked out on September 2. The airline secured some seats on other carriers and trains, but holiday demand left too few places to move everyone.",
+      "return": "Negotiators reached a tentative deal on September 10. Flights began resuming after the pilots approved it on September 14. The full schedule returned on September 18.",
+      "outcome": "The settlement included changes to work hours and scheduling, better pension terms for senior pilots and a revenue-sharing agreement.",
+      "takeaway": "The day after the strike, Air Canada offered discounts of up to 70% and Canadian Airlines matched them. Statistics Canada linked those sales to a brief drop in domestic fares.",
+      "sources": [
+        [
+          "Associated Press · Worldwide cancellations",
+          "https://www.cbsnews.com/news/air-canada-pilots-go-on-strike/"
+        ],
+        [
+          "Washington Post · Labour Day travel and alternate seats",
+          "https://www.washingtonpost.com/archive/business/1998/09/02/air-canada-pilots-go-on-strike/637d937c-2ee4-4dcf-86ff-e5987c3023f6/"
+        ],
+        [
+          "Statistics Canada · Return to full service and fare changes (PDF, p. 7)",
+          "https://www150.statcan.gc.ca/n1/pub/51-004-x/51-004-x2000004-eng.pdf#page=7"
+        ],
+        [
+          "The Royal Gazette · Vote, first flights and contract terms",
+          "https://www.royalgazette.com/other/business/article/20110209/air-canadas-service-set-to-resume-today/"
+        ]
+      ],
+      "milestone": "Flights resumed"
+    },
+    {
+      "id": "canada-post-1981",
+      "name": "Canada Post",
+      "category": "Mail",
+      "place": "Canada",
+      "start": "1981-06-30",
+      "end": "1981-08-11",
+      "label": "National strike",
+      "title": "A six-week strike won 17 weeks of paid maternity leave",
+      "disruption": "On June 30, postal counter clerks and mail sorters across Canada walked out. Mail backed up for six weeks.",
+      "return": "Workers approved a two-year contract and returned on August 11. The post office hired temporary staff to help clear the backlog.",
+      "outcome": "The Canadian Union of Postal Workers won 17 weeks of paid maternity leave. Federal clerks and Bell telephone workers negotiated paid maternity leave the following year.",
+      "takeaway": "The agreement gave other unions a concrete example of how an employer could top up maternity benefits.",
+      "sources": [
+        [
+          "Christian Science Monitor · Counter clerks and sorters walk out",
+          "https://www.csmonitor.com/1981/0701/070127.html"
+        ],
+        [
+          "Christian Science Monitor · Contract vote and return",
+          "https://www.csmonitor.com/1981/0812/081228.html"
+        ],
+        [
+          "Statistics Canada · Strike dates and backlog hiring (PDF)",
+          "https://publications.gc.ca/collections/collection_2015/statcan/72-004/CS72-004-30-3.pdf#page=11"
+        ],
+        [
+          "Canadian Labour Congress · The maternity leave agreement",
+          "https://canadianlabour.ca/canadian-postal-workers-go-on-strike-for-maternity-leave-and-win-big/"
+        ]
+      ],
+      "milestone": "Workers returned"
+    },
+    {
+      "id": "railways-1950",
+      "name": "Canadian railways",
+      "category": "Rail & ports",
+      "place": "Canada",
+      "start": "1950-08-22",
+      "end": "1950-08-30",
+      "label": "National rail strike",
+      "title": "Nine days on strike led to a five-day workweek",
+      "disruption": "Canada’s first nationwide rail strike interrupted freight and passenger service during peak summer travel. It began on August 22 and lasted nine days.",
+      "outcome": "The government appointed Supreme Court Justice R. L. Kellock to arbitrate. He granted a pay increase and a 40-hour week spread over five days.",
+      "takeaway": "The trains could run again in 1950. The five-day week took effect the following year, on June 1, 1951.",
+      "sources": [
+        [
+          "Dominion Bureau of Statistics · 1950 railway report (PDF)",
+          "https://publications.gc.ca/collections/collection_2016/statcan/52-207/CS52-207-1950-eng.pdf#page=5"
+        ],
+        [
+          "Canadian Transportation Agency · Arbitration and the five-day week (PDF)",
+          "https://otc-cta.gc.ca/sites/default/files/at_the_heart_of_transportation.pdf#page=36"
+        ]
+      ],
+      "return": "Parliament held a special session and passed legislation sending workers back. On August 30 the strike ended, with the pay and hours dispute still open.",
+      "milestone": "Parliament ended the strike"
+    },
+    {
+      "id": "winnipeg-1919",
+      "name": "Winnipeg General Strike",
+      "category": "Public services",
+      "place": "Winnipeg, Manitoba",
+      "start": "1919-05-15",
+      "end": "1919-06-26",
+      "label": "Citywide strike",
+      "title": "A dispute in the trades spread to phones, mail and streetcars",
+      "disruption": "Telephone operators left work early on May 15. By late morning, tens of thousands of workers had joined the general strike. Streetcars stopped and the post office closed.",
+      "outcome": "Metalworkers went back without a raise. Telephone operators had to reapply, and hundreds of postal employees were denied their old jobs.",
+      "takeaway": "The city still needed water. With the strike committee’s agreement, waterworks staff stayed on duty at reduced pressure.",
+      "sources": [
+        [
+          "City of Winnipeg · The walkout and June 21",
+          "https://www.winnipeg.ca/people-culture/our-city-our-stories/winnipeg-general-strike-marks-100-years"
+        ],
+        [
+          "Manitoba Historical Society · Services, June 26 and the return to work",
+          "https://www.mhs.mb.ca/docs/mb_history/40/parkpolitics.shtml"
+        ],
+        [
+          "Manitoba Historical Society · How the city came to a halt",
+          "https://www.mhs.mb.ca/docs/mb_history/90/winnipeggeneralstrike.shtml"
+        ]
+      ],
+      "return": "After police charged a demonstration on June 21, two people died. The general strike formally ended at 11 am on June 26, six weeks after it began.",
+      "milestone": "Strike formally ended"
+    }
+  ]
+}
