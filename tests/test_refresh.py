@@ -18,6 +18,11 @@ du 16 décembre 2026 à 0 h 01 au 8 janvier 2027 à 0 h. Le TAT juge suffisants 
 <li>1111111 : Union c. Fermée. Avis de grève à durée déterminée du 20 novembre 2026 à 0 h 01 au 30 novembre 2026 à 23 h 59.</li>
 </ul></html>"""
 PORTER = "Global News"
+CPAA = """<h2>Member update</h2><p>December 17<sup>th</sup> 2026</p>
+<p>CPAA members ratify new two-year collective agreement</p>
+<p>Canadian Postmasters and Assistants Association reports 92% of votes received
+have voted in favour of ratifying a collective agreement with Canada Post Corporation.</p>
+<p>The term runs January 1, 2027, to December 31, 2028.</p>"""
 
 
 def page(text):
@@ -39,7 +44,7 @@ def fixture(url):
     if url == r.CHECKS["porter"]:
         return page(NOTICE)
     if url == r.CHECKS["postmasters"]:
-        return page("Postmasters and Assistants Association. Ratification voting deadline has been extended to December 16, 2026.")
+        return page(CPAA)
     if url == r.CHECKS["westjet"]:
         return page("WestJet negotiations Current Stage Stage 3: Direct Bargaining")
     return feed(item())
@@ -55,15 +60,28 @@ class Monitor(unittest.TestCase):
             with self.assertRaises(ValueError):
                 r.marker("porter", raw)
 
-    def test_ballot_notice_can_move_without_hiding_a_new_result(self):
+    def test_ratification_requires_the_dated_result_and_term_in_one_update(self):
         header = 'Canadian Postmasters and Assistants Association. ' + 'Magazine correction. ' * 160
-        old = 'Ratification voting deadline has been extended to December 16, 2026. All ballots must be returned.'
-        self.assertEqual(r.marker('postmasters', page(header + old)), 'deadline')
-        for update in ['Members voted to approve the deal.', 'Voting results published.', 'A new deadline.',
-                       'Ratification voting deadline has been extended to December 21, 2026.',
-                       'Vote was rejected.', 'Members ratified the contract.', 'Vote passes with 91% support.']:
-            self.assertEqual(r.marker('postmasters',page(header+update+old)), 'changed')
-        self.assertEqual(r.marker('postmasters', page(header)), 'changed')
+        old = 'Member update. Ratification voting deadline has been extended to December 16, 2026.'
+        self.assertEqual(r.marker('postmasters', page(header + CPAA + old)), 'ratified')
+        for update in (old, old + CPAA, 'Strike notice. ' + CPAA, 'Agreement signed. ' + CPAA,
+                       'New voting results. ' + CPAA, 'Member update December 20. ' + CPAA,
+                       CPAA.replace('December 17', 'December 19'), CPAA.replace('92%', '82%'),
+                       CPAA.replace('voted', 'not voted'), CPAA.replace('favour', 'opposition'), CPAA.replace('2028', '2029'),
+                       CPAA.replace('92%', 'Member update 92%'), CPAA + ' Recount requested.'):
+            with self.subTest(update=update):
+                self.assertEqual(r.marker('postmasters', page(header + update)), 'changed')
+        with self.assertRaises(ValueError):
+            r.marker('postmasters', page('Just a moment...'))
+
+    def test_regressed_ballot_page_preserves_last_verified_time(self):
+        now = datetime(2026, 12, 17, 22, tzinfo=timezone.utc)
+        current = r.live(now, {}, fixture)
+        old = page('Postmasters and Assistants Association. Voting deadline December 16.')
+        next_run = r.live(now + timedelta(hours=1), current,
+                          lambda url: old if url == r.CHECKS['postmasters'] else fixture(url))
+        self.assertEqual(next_run['postmasters']['state'], 'changed')
+        self.assertEqual(next_run['postmasters']['lastVerifiedAt'], current['checkedAt'])
 
     def test_pilot_deal_language_requires_reviewed_agreement_and_a_pending_vote(self):
         deal = 'Porter pilots reach a tentative agreement. Vote on the agreement.'
@@ -103,7 +121,7 @@ class Monitor(unittest.TestCase):
 
     def test_distinct_check_and_confirmation_times(self):
         saved = r.live(NOW, {}, fixture)
-        self.assertEqual(saved["postmasters"]["state"], "deadline")
+        self.assertEqual(saved["postmasters"]["state"], "ratified")
         self.assertEqual(saved["westjet"]["state"], "direct")
         self.assertEqual(saved["porter"]["state"], "notice")
         self.assertEqual(len(saved["headlines"]), 1)

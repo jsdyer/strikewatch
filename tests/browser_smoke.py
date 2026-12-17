@@ -71,6 +71,11 @@ def check():
             for sub in ('canada-post','westjet','federal-public-service'):
                 p.goto(base+sub+'/')
                 assert p.locator('section.entry').count()>=2
+                if sub=='canada-post':
+                    assert '92% of votes received' in p.inner_text('#canada-post .case-summary')
+                    assert p.locator('#canada-post .timeline a').first.get_attribute('href')=='https://cpaa-acmpa.ca/wp/'
+                    assert 'Check CPAA for any new result' not in p.inner_text('body')
+                    assert '92%' not in p.inner_text('#cupw')
                 assert p.locator('link[rel=canonical]').get_attribute('href')=='https://coolcode.ca/strikewatch/'+sub+'/'
                 clean()
             p.click('.navlinks a[href$="history/"]')

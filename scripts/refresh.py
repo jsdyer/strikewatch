@@ -149,19 +149,29 @@ def marker(key, raw):
     if key == "postmasters":
         if "postmasters and assistants association" not in text:
             raise ValueError("Unexpected postmasters page")
-        match = "ratification voting deadline has been extended to december 16, 2026"
-        # The homepage lists updates newest first. A magazine announcement
-        # or extra navigation can shift the ballot notice by thousands of
-        # characters. An older deadline cannot override a newer result.
-        before, found, rest = text.partition(match)
-        if not found:
+        # CPAA keeps old notices on the same page. Confirm the reviewed
+        # result in one update only. A new result must trigger review even
+        # when the old article is still present further down the page.
+        before, found, rest = text.partition("member update")
+        if not found or re.search(
+            r"\b(?:ratifi\w+|reject\w+|voted?|results?|strike notice|agreement signed|"
+            r"correction to the vote|voting deadline)\b|\d+\s*%", before
+        ):
             return "changed"
-        ballot = before + match + rest.split("all ballots must be returned", 1)[0]
-        if re.search(r"\b(?:ratified|rejected|approved|accepted|voted|results?|strike notice|"
-                     r"ratification complete|agreement signed|failed to pass|new deadline|ballot count|vote count|voting outcome|vote passes)\b"
-                     r"|\d+(?:[.,]\d+)?\s*%|voting deadline (?:has been|is) extended to (?!december 16, 2026)", ballot):
+        update = rest.partition("member update")[0].strip()
+        result = re.match(
+            r"december 17(?:\s*th)?,? 2026 cpaa members ratify new two-year collective agreement "
+            r"[^.%]{0,180}\b92% of (?:the )?votes received\b[^.%]{0,45}\bvoted in favour "
+            r"of ratifying\b[^.%]{0,50}\bcollective agreement with canada post corporation\. "
+            r"[^.%]{0,85}\bjanuary 1, 2027,? to december 31, 2028\b",
+            update,
+        )
+        conflict = re.search(
+            r"\b(?:not|incorrect|correction|rejected|rescinded|withdrawn|strike notice|"
+            r"agreement signed|recount)\b", update)
+        if not result or conflict:
             return "changed"
-        return "deadline"
+        return "ratified"
     raise ValueError("Unknown source")
 
 

@@ -250,7 +250,7 @@ def detail(k,by,data,status,now):
           ('Are Porter flight attendants included?', 'The agreement concerns pilots represented by ALPA. The federal register lists Porter flight attendants in a separate file. The pilot notice alone says nothing about action by cabin crew.')])+'''<a class="more" href="../?contract=Porter#calendar">Compare Porter’s two federal bargaining files →</a>'''
     names=GROUPS[k]
     questions={
-       'canada-post': [('Is December 16 a Canada Post strike deadline?', 'No. The December 3 update is about a vote on accepting an agreement for postmasters and assistants. It gives no deadline for stopping mail.'),
+       'canada-post': [('Did the December 16 vote set a Canada Post strike date?', 'No. December 16 was the ballot deadline for postmasters and assistants. CPAA announced the agreement passed on December 17. Letter carriers belong to a separate bargaining group.'),
                        ('How should I check a Christmas delivery?', 'Check the origin and destination on the Canada Post alerts page. Compare your parcel against your deadline in Parcel Bench and follow the tracking number with the carrier.')],
        'westjet':[('Are pilots and cabin crew negotiating together?', 'The WestJet pilot agreement is separate from cabin crew negotiations at WestJet Encore. Check which operator will fly each leg of your itinerary.'),
                   ('Does a December 31 expiry stop flights?', 'Contract expiry does not set a strike date. Check your flight status for actual changes and follow each group separately.')],
@@ -264,8 +264,6 @@ def detail(k,by,data,status,now):
     probe=status.get({'canada-post':'postmasters','westjet':'westjet'}.get(k,''),{})
     if probe.get('state') in ['changed','unavailable']:
         alert='<p class="noticebox">The latest automated check could not confirm the previous wording. Open the source for updates.</p>'
-    if k=='canada-post' and now.astimezone(EASTERN).date()>date(2026,12,16):
-        alert='<p class="noticebox">The vote deadline has passed. Check CPAA for any new result.</p>'
     return alert+''.join(field(by[i],True) for i in names)+f'''<section class="card"><h2>{heading}</h2><p>{words}</p><div class="row">{''.join(f'<a href="{u}">{l} →</a>' for l,u in links)}</div>{reminder()}</section>'''+news(status,{'federal-public-service':'public-services'}.get(k,k),data['reviewedAt'])+faq(questions[k])
 
 def render_meta(body,route,data,pagekind):

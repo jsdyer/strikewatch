@@ -5,7 +5,7 @@ from pathlib import Path
 import shutil
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from build import ROOT,build
-from publish import situation,BASE,PAGES,spotlight,dated_case,tribunal
+from publish import situation,BASE,PAGES,spotlight,dated_case,tribunal,detail
 class Publication(unittest.TestCase):
     def test_live_review_safeguards(self):
         d=json.loads((ROOT/'web/data/watch.json').read_text())
@@ -68,6 +68,18 @@ class Publication(unittest.TestCase):
         self.assertNotIn('could strike as early',html)
         sample['publishedAt']='2026-12-14T09:00:00Z'
         self.assertNotIn('New since our review',spotlight(watch,{'headlines':[sample]},now))
+
+    def test_postmasters_result_survives_later_source_warnings(self):
+        data=json.loads((ROOT/'web/data/watch.json').read_text())
+        by={row['id']:row for row in data['records']}
+        self.assertFalse(any(k=='canada-post' for _,k,_ in data['milestones']))
+        for state in ('ratified','changed','unavailable'):
+            html=detail('canada-post', by, data, {'postmasters':{'state':state}},
+                        datetime(2026,12,18,tzinfo=timezone.utc))
+            self.assertIn('92% of votes received', html)
+            self.assertIn('Agreement ratified', html)
+            self.assertNotIn('Check CPAA for any new result', html)
+            self.assertEqual('could not confirm' in html, state!='ratified')
 
     def test_local_deadlines(self):
         case={'recheckAfter':'2026-12-16','summary':'Vote','stage':'Announced'}

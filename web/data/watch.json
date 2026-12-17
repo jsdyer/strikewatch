@@ -165,11 +165,6 @@
   "milestones": [
     [
       "2026-12-16",
-      "canada-post",
-      "Deadline for postmasters to vote on a proposed agreement"
-    ],
-    [
-      "2026-12-16",
       "montreal",
       "Notice starts at 12:01 am local time. Essential services plan accepted"
     ],
@@ -449,12 +444,19 @@
       "name": "Canada Post",
       "unit": "Postmasters and assistants · CPAA",
       "region": "Canada · Mainly rural post offices",
-      "stage": "Vote deadline passed",
-      "impact": "No strike date in this vote",
-      "headline": "The postmasters’ vote deadline was December 16.",
-      "summary": "CPAA set December 16 as the deadline for ballots on a proposed two-year agreement. At our review we found no result in the association’s update. The deadline did not schedule a postal strike.",
+      "stage": "Agreement ratified",
+      "impact": "The vote set no strike date. Check local delivery alerts for service changes.",
+      "headline": "Postmasters and assistants approved a two-year agreement.",
+      "summary": "On December 17, CPAA reported that 92% of votes received were in favour of the 2027–28 agreement with Canada Post. The union expected both sides to sign in January 2027.",
       "advice": "If you need to visit a rural counter, check its hours. For a parcel, check the delivery estimate and destination alerts separately.",
       "events": [
+        [
+          "2026-12-17",
+          "CPAA announced the vote result",
+          "The agreement covers January 1, 2027 through December 31, 2028. This vote covered CPAA postmasters and assistants.",
+          "CPAA · December 17 member update",
+          "https://cpaa-acmpa.ca/wp/"
+        ],
         [
           "2026-12-03",
           "Voting deadline extended",
@@ -476,7 +478,7 @@
       ],
       "category": "Mail & parcels",
       "kind": "deal",
-      "reviewedAt": "2026-12-17T06:01:39Z"
+      "reviewedAt": "2026-12-17T22:50:09Z"
     },
     {
       "id": "yyc-airport",
