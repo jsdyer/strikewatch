@@ -98,6 +98,8 @@ def story(row, link, related):
         'Federal public service':('Federal workers','federal-public-service'),
     }.get(row['name'])
     current = f'<a href="../{route[1]}/">{route[0]} today →</a>' if route else ''
+    if slug == 'air-canada-2025':
+        current += '<a href="#deal-13008-10">See the flight attendants’ wage settlement →</a>'
     follow = ''
     if related:
         follow = (f'<a class="compare" href="#{related["id"]}">Compare with {esc(related["name"])} '

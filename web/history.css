@@ -94,3 +94,50 @@
  #history-tools,.key,.story-link,.archive>.between:last-child{display:none}
  .past-case{break-inside:avoid}
 }
+
+/* Bargaining outcomes have a distinct layout from the walkout list. */
+.ledger .shortcuts{gap:8px}
+.shortcuts a{background:#e6f4f2;padding:8px 14px;border-radius:20px;color:#065748;font-size:.91rem;font-weight:650}
+.shortcuts a:last-child{background:transparent}
+.ledger .controls label:nth-child(2){flex-grow:1.4}
+#deal-count{margin:12px 0}
+.deal-panels{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:18px}
+.deal-panels>div{min-width:0;padding:clamp(16px,2vw,25px);border-radius:12px}
+.deal-info{background:#f1f7fa}
+.deal-info h3{font-size:1.38rem}
+#deal-dates dl{display:grid;grid-template-columns:1fr auto;gap:5px 12px;font-size:.95rem;border-block:1px solid var(--line);margin:18px 0;padding:13px 0}
+#deal-dates dd{font-weight:680;text-align:right;font-variant-numeric:tabular-nums}
+#deal-timing{font-weight:730;color:var(--sea);font-size:1.09rem}
+.deal-pay{background:linear-gradient(126deg,#0b2942,#124759);color:#fff}
+.deal-pay .note{color:#d2e5ed}
+.deal-pay a{color:var(--aqua);font-weight:650}
+#deal-annual{color:var(--orange);font-size:1.45rem}
+#deal-raises{list-style:none;padding:0;margin:15px 0}
+#deal-raises li{display:grid;grid-template-columns:8.2em 1fr 4.4em;align-items:center;gap:8px;font-size:.91rem;margin:7px 0}
+#deal-raises b{text-align:right;font-variant-numeric:tabular-nums}
+#deal-raises span+span{background:#ffffff26;height:9px;border-radius:3px}
+#deal-raises i{display:block;background:var(--aqua);border-radius:3px;height:100%}
+.deal-inflation{border-top:1px solid #fff5;margin-top:16px;padding-top:16px}
+.deal-inflation h4{margin:0}
+.deal-inflation p{margin-top:5px}
+.deal-sources{font-size:.94rem}
+#sectors,.ledger-notes{margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+#sectors h3{font-size:1.23rem}
+#sectors table{width:100%;border-collapse:collapse;text-align:right;margin-top:14px;font-variant-numeric:tabular-nums}
+#sectors caption{text-align:left;font-weight:650;padding-bottom:6px}
+#sectors th,#sectors td{border-bottom:2px solid white;padding:5px 10px}
+#sectors thead{color:white;background:var(--ink)}
+#sectors tbody th,#sectors td{background:#eff5f7}
+#sectors th:first-child{text-align:left}
+#sectors td:nth-child(n+3){width:36%;background:linear-gradient(to right,#ffe5b0 var(--bar),#faf6ec var(--bar))}
+#sectors td:last-child{background:linear-gradient(to right,#b9eadd var(--bar),#eff9f7 var(--bar))}
+#deal-filters{margin-top:16px}
+#deal-filters summary,.ledger-notes summary{font-weight:680;color:var(--blue)}
+@media(max-width:760px){
+ .deal-panels{grid-template-columns:1fr;gap:13px}
+ #sectors table{font-size:.86rem}
+ #sectors th,#sectors td{padding:5px 4px}
+ #sectors td:nth-child(n+3){width:29%}
+ #deal-raises li{font-size:.83rem}
+ .shortcuts a{font-size:.85rem;padding:8px 10px}
+}

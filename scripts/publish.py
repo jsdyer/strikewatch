@@ -7,6 +7,7 @@ EASTERN = ZoneInfo("America/Toronto")
 from html import escape as e
 import json
 from history_view import render_history
+from bargaining import render_ledger
 import re
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
@@ -340,12 +341,14 @@ def publish(stage,template,tool,render):
             raw=re.sub('<title>.*?</title>',f'<title>{e(title)} · CoolCode</title>',template)
             if key=='history':
                 body, records = render_history(read('history'), link, BASE)
-                datasets.append(records)
+                ledger, agreements = render_ledger(read('settlements'), BASE)
+                body += ledger
+                datasets.extend((records, agreements))
                 raw=raw.replace('{{ASSET_PREFIX}}app.mjs','../history.mjs')
-                raw=raw.replace('</head>', '<link rel="stylesheet" href="../history.css">\n</head>')
+                raw=raw.replace('</head>', '<link rel="stylesheet" href="../history.css"><script type="module" src="../ledger.mjs"></script>\n</head>')
                 raw=raw.replace('href="{{ASSET_PREFIX}}history/"','href="./" aria-current="page"')
                 raw=raw.replace('Skip to the service updates','Skip to strike history')
-                lead='See what stopped, how service returned and what changed for workers. <a href="#archive">Browse the cases ↓</a>'
+                lead='See what stopped, how service returned and what changed for workers. <a href="#archive">Browse the cases ↓</a> · <a href="#bargaining">Look up wage settlements ↓</a>'
             else:
                 body=timing+detail(key,by,data,status,now)
                 lead=e(desc)
@@ -358,6 +361,7 @@ def publish(stage,template,tool,render):
             lead='Check upcoming Canadian strikes, votes and service changes before you travel, mail a parcel or make an appointment.'
             body=timing+'<div class="leadgrid">'+spotlight(data,status,now)+agenda(data,by,now)+'</div>'
             body+=directory(by)+tribunal(status)+news(status,None,review)+calendar(table,status)
+            body+='<p><a href="./history/#bargaining">What did workers negotiate? Look up wage settlements in the Bargaining Ledger →</a></p>'
             body+='''<section class="card" id="method"><h2>How to read Strike Watch</h2>
             <p><strong>Impact asks what could happen to people who rely on a service.</strong> We consider the number of routes or locations involved, how soon action could start, the time of year and how hard it would be to find another option. A local transit shutdown can be major for a commuter. Impact labels are editorial judgments, never probabilities.</p>
             <p><strong>The stage tells you what has actually happened.</strong> Negotiations, a vote and a formal notice are different steps. A deal can prevent a walkout. Service changes require evidence from the operator. We do not apply federal notice periods to every province.</p>

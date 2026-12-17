@@ -17,6 +17,7 @@
     "federal workers",
     "strike votes",
     "collective bargaining",
+    "Canadian wage settlements",
     "service disruptions",
     "lockouts",
     "labour disputes",
@@ -30,6 +31,6 @@
   "data_info": {
     "mode": "snapshot",
     "cadence": "Hourly",
-    "detail": "Dated union, employer and labour board announcements, with separate federal collective agreement records."
+    "detail": "Hourly source checks, separate federal contract dates and a reviewed wage ledger with Statistics Canada inflation."
   }
 }
