@@ -36,17 +36,21 @@ def check():
             assert p.locator('#burlington-transit .action').is_visible()
             clean()
             p.click('#reset')
+            assert 'tentative deal' in p.locator('.spotlight h2').inner_text()
+            assert p.locator('#upcoming a[href*="porter-airlines"]').count()==0
+            assert p.locator('#porter').get_attribute('data-stage')=='deal'
             p.click('.cta')
             p.wait_for_url('**/porter-airlines/#dates')
             assert p.locator('#trip div').count()==2
+            p.fill('#out','2026-12-17')
             p.fill('#back','2026-12-15')
             assert 'on or after' in p.inner_text('#trip')
             p.fill('#back','2026-12-17')
             assert p.locator('#airport option').count()>=32
-            for code,localtime in [('CYVR','5 pm'),('CYEG','5 pm'),('CYYT','8:30 pm'),('CYXE','6 pm'),('CYFB','7 pm')]:
-                p.select_option('#airport',code)
-                assert localtime in p.inner_text('#local')
-            p.select_option('#airport','CYHZ');assert '8 pm' in p.inner_text('#local')
+            assert 'earliest' not in p.inner_text('#trip')
+            assert 'strike' not in p.inner_text('#trip')
+            assert 'tentative agreement' in p.inner_text('#timeline').lower()
+            p.select_option('#airport','CYHZ')
             assert 'CYHZ' in p.locator('#pipes a').first.get_attribute('href')
             clean()
             p.screenshot(path=shots/f'dates-{w}.png')

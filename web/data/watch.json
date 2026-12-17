@@ -1,6 +1,5 @@
 {
   "reviewedAt": "2026-12-15T07:37:00Z",
-  "porterStart": "2026-12-18T00:00:00Z",
   "airports": [
     [
       "CYXX",
@@ -185,11 +184,6 @@
       "Professors’ strike vote scheduled to close"
     ],
     [
-      "2026-12-17",
-      "porter",
-      "Earliest possible pilot action around 7 pm Eastern"
-    ],
-    [
       "2026-12-18",
       "westjet",
       "End of the scheduled week of talks"
@@ -271,12 +265,26 @@
       "name": "Porter Airlines",
       "unit": "Pilots · Air Line Pilots Association (ALPA)",
       "region": "Canada · Porter-operated flights",
-      "stage": "72-hour strike notice served",
-      "impact": "Major potential impact",
-      "headline": "Porter pilots could strike as early as Thursday, December 17, around 7 pm Eastern.",
-      "summary": "Porter said it expected no travel disruption. A deal could still prevent a strike. A notice alone does not cancel your flight.",
-      "advice": "Check every flight, including your return and connections, before leaving for the airport. Earlier schedule changes are possible. Confirm the email address and mobile number on your booking. For a partner flight, use the airline listed under “operated by”. Check the terms before cancelling voluntarily.",
+      "stage": "Tentative agreement",
+      "impact": "December walkout averted",
+      "headline": "Porter pilots reached a tentative deal on December 16.",
+      "summary": "Porter said it expected flights to operate as scheduled. At the announcement, the pilots still had to vote on the proposed contract. The original December 17 strike window is no longer a travel warning.",
+      "advice": "Check the operating airline for every flight, including connections and your return. Confirm your booking contact details so you get any schedule changes.",
       "events": [
+        [
+          "2026-12-16",
+          "Tentative agreement averts the walkout",
+          "Porter said the talks had caused no cancellations. Pilots will review their proposed first contract before voting.",
+          "Global News",
+          "https://globalnews.ca/news/12195956/porter-airlines-pilots-tentative-agreement-strike-averted/"
+        ],
+        [
+          "2026-12-16",
+          "Pilots to vote on their first contract",
+          "The pilots’ council agreed to put the terms to a vote. Reuters reported no confirmation of a formal withdrawal of the earlier notice.",
+          "Reuters",
+          "https://www.reuters.com/sustainability/sustainable-finance-reporting/canadas-porter-airlines-reaches-tentative-deal-with-pilots-after-strike-notice-2026-12-17/"
+        ],
         [
           "2026-12-15",
           "Schedules may change earlier",
@@ -346,7 +354,8 @@
         "https://www.flyporter.com/en/manage-flights/flight-status"
       ],
       "category": "Flights",
-      "kind": "notice"
+      "kind": "deal",
+      "reviewedAt": "2026-12-17T06:01:39Z"
     },
     {
       "id": "montreal",
@@ -440,10 +449,10 @@
       "name": "Canada Post",
       "unit": "Postmasters and assistants · CPAA",
       "region": "Canada · Mainly rural post offices",
-      "stage": "Agreement vote",
+      "stage": "Vote deadline passed",
       "impact": "No strike date in this vote",
-      "headline": "Postmasters are voting on a proposed agreement by December 16.",
-      "summary": "The Canadian Postmasters and Assistants Association extended its ratification deadline to December 16. Members are deciding whether to accept a two-year deal. The vote does not schedule a postal strike.",
+      "headline": "The postmasters’ vote deadline was December 16.",
+      "summary": "CPAA set December 16 as the deadline for ballots on a proposed two-year agreement. At our review we found no result in the association’s update. The deadline did not schedule a postal strike.",
       "advice": "If you need to visit a rural counter, check its hours. For a parcel, check the delivery estimate and destination alerts separately.",
       "events": [
         [
@@ -467,7 +476,7 @@
       ],
       "category": "Mail & parcels",
       "kind": "deal",
-      "recheckAfter": "2026-12-16"
+      "reviewedAt": "2026-12-17T06:01:39Z"
     },
     {
       "id": "yyc-airport",

@@ -40,7 +40,7 @@ if(id('query')){
 }
 const banner=document.querySelector('.spotlight');
 function needsReview(){
-  return banner&&(banner.dataset.state==='review'||Date.now()>=Date.parse(banner.dataset.porterstamp)||Date.now()-Date.parse(banner.dataset.review)>72*3600000);
+  return banner&&(banner.dataset.state==='review'||Date.now()-Date.parse(banner.dataset.review)>72*3600000);
 }
 function guard(){
   const timing=document.querySelector('[data-checked]');
@@ -51,16 +51,7 @@ function guard(){
   if(needsReview()&&banner.dataset.state!=='review'){
     banner.dataset.state='review';
     banner.querySelector('.priority').textContent='Check for changes';
-    banner.querySelector('h2').textContent='Check the latest Porter flight information';
-    banner.querySelector('p').textContent='This dated notice cannot confirm what happened next. Check your booking and the airline directly.';
-    id('porter-check').prepend('Older update. ');
-    const row=id('porter');
-    if(row){
-      row.querySelector('.badge').textContent='Earlier notice';
-      row.querySelector('.itemhead').textContent='The December 14 notice named December 17 as the earliest possible start. Check for changes.';
-      row.querySelector('.impact').textContent='Earlier notice · Recheck flights';
-      row.querySelector('.case-summary').textContent='The earlier notice alone cannot confirm the current status of your flight.';
-    }
+    id('porter-check').prepend('Earlier update. Check for news of the pilots’ vote. ');
   }
 }
 guard();
@@ -70,14 +61,14 @@ if(banner)setInterval(()=>{guard();updateTrip?.()},60000);
 if(id('dates')){
   const label=day=>new Date(day+'T12:00:00Z').toLocaleDateString('en-CA',{timeZone:'UTC',month:'short',day:'numeric',year:'numeric'});
   const show=()=>{
-    const result=trip(id('out').value,id('back').value,dateKey(new Date(banner.dataset.porterstamp)),needsReview());
+    const result=trip(id('out').value,id('back').value,dateKey(new Date()));
     const rows=id('trip');
     rows.replaceChildren();
     if(id('back').validity.badInput){rows.textContent='Finish entering the return date, or clear it for a one-way trip.';return}
     if(result.error){rows.textContent=result.error;return}
     for(const leg of result.legs){
       const row=node('div');
-      if(leg.stage!=='before')row.className='caution';
+      if(leg.stage==='today')row.className='caution';
       row.append(node('b',leg.label+' · '+label(leg.value)),node('span',leg.words));
       rows.append(row);
     }
@@ -88,8 +79,6 @@ if(id('dates')){
   const airport=id('airport');
   function local(){
     const chosen=airport.value,code=chosen.slice(1);
-    const time=document.querySelectorAll('.times dd')[airport.selectedIndex].textContent;
-    id('local').textContent='Dec 17 · Around '+time+' local time';
     const wx=node('a','Flight Weather · '+code+' →');wx.href='/flightweather/?airport='+encodeURIComponent(chosen)+'#workspace';
     const terminal=node('a','Terminal Pulse · '+code+' →');terminal.href='/terminalpulse/?group=Annual+passenger+movements&q='+encodeURIComponent(code)+'#traffic';
     id('pipes').replaceChildren(wx,terminal);

@@ -16,7 +16,7 @@ PAGES = {
     'history': ('history','Canadian strike history','Past Canadian strikes | Canada Post, airline and transit outcomes',
                 'Explore past Canadian strikes from Canada Post and Air Canada to local buses. See what stopped, when service returned and what changed for workers.'),
     'porter': ('porter-airlines','Porter Airlines strike update','Porter Airlines pilot strike update, dates and flight status',
-               'When could Porter pilots strike? Check the notice time in Canada, compare outbound and return dates, and open Porter’s flight status and booking pages.'),
+               'Porter and its pilots reached a tentative agreement on December 16. See what happens next and check your outbound and return flights.'),
     'canada-post': ('canada-post','Canada Post strike updates','Canada Post strike updates and mail delivery alerts',
                     'Check Canada Post union votes, rural post office updates and delivery alerts. See which agreements apply to CUPW mail carriers and CPAA postmasters.'),
     'westjet': ('westjet','WestJet labour updates','WestJet strike watch | Pilots and Encore flight attendants',
@@ -57,7 +57,8 @@ def source_list(r):
 def field(r,full=False):
     k=r['id']
     extra=f'<a class="more" href="{local(k)}">Full update →</a>' if k in PAGES and not full else ''
-    info=f'''<p class="case-summary">{e(r["summary"])}</p><p class="action">{e(r["advice"])}</p>
+    reviewed=f'<p class="small">Reviewed {instant(r["reviewedAt"])}</p>' if r.get('reviewedAt') else ''
+    info=f'''{reviewed}<p class="case-summary">{e(r["summary"])}</p><p class="action">{e(r["advice"])}</p>
     <div class="row">{link(*r["link"],"more")}{extra}</div>'''
     if full:
         return f'''<section class="card entry" id="{k}"><div class="row"><span class="badge {r['kind']}">{e(r['stage'])}</span><span>{e(r['unit'])}</span></div>
@@ -79,8 +80,11 @@ def verify(data):
             raise ValueError('Invalid record '+ident)
         ids.add(ident)
         for event in r['events']:
-            if date.fromisoformat(event[0])>stamp(data['reviewedAt']).date():
+            if date.fromisoformat(event[0])>stamp(r.get('reviewedAt',data['reviewedAt'])).date():
                 raise ValueError('Source date after review '+ident)
+    pilot=next(item for item in data['records'] if item['id']=='porter')
+    if pilot['kind']!='deal' or 'porterStart' in data or any(k=='porter' for _,k,_ in data['milestones']):
+        raise ValueError('Review the Porter agreement briefing before adding a new action date')
     for d,k,txt in data['milestones']:
         if k not in ids or not txt: raise ValueError('Milestone needs a service and description')
         day(d)
@@ -95,68 +99,70 @@ def news(status,topic,review):
     if not rows:return ''
     return f'''<section class="card reports"><h2>Recent reports</h2><p class="note">Automatic headline matches from available feeds. Check the publication date and source. These links do not establish a cancellation or change the reviewed status.</p><ul>{''.join(x[1] for x in rows[:6])}</ul></section>'''
 
+def pilot_review(data):
+    pilot=next(item for item in data['records'] if item['id']=='porter')
+    return pilot.get('reviewedAt',data['reviewedAt'])
+
 def situation(data,status,now):
-    review=stamp(data["reviewedAt"])
+    review=stamp(pilot_review(data))
     porter=status.get("porter",{})
     state=porter.get('state')
     recent=any(h['topic']=='porter' and stamp(h['publishedAt'])>review for h in status.get('headlines',[]))
-    reached=now>=stamp(data['porterStart'])
     checked=porter.get('checkedAt')
-    fresh=checked and now-stamp(checked)<timedelta(hours=3)
-    if reached or state=='changed' or recent or now-review>timedelta(days=3):
-        return 'review',('The announced time has passed. Check whether the strike took place and how flights are running.' if reached else
-            'A newer report or a change needs review. Check Porter and the pilots’ union for the latest status.' if recent or state=='changed' else
-            'This dated update needs a fresh review. Check Porter before relying on it.')
-    if state=='notice' and fresh:
-        return 'notice', 'Automated check found the notice on the union page on '+instant(checked)+'.'
-    return 'unavailable','The hourly check couldn’t read the union notice. See the dated sources below.'
+    fresh=checked and timedelta(0)<=now-stamp(checked)<timedelta(hours=3)
+    if recent or state in ('changed','notice'):
+        return 'review','A report or the union page needs review. Check the latest airline and union updates.'
+    if now-review>timedelta(days=3):
+        return 'review','Check for an update on the pilots’ vote before relying on this earlier report.'
+    if state=='tentative' and fresh:
+        return 'tentative','Union announcement checked '+instant(checked)+'.'
+    return 'unavailable','The automatic check could not confirm the union page. See the dated reports.'
 
 def spotlight(data,status,now,detail=False):
     state,msg=situation(data,status,now)
     item=next(r for r in data['records'] if r['id']=='porter')
+    review=pilot_review(data)
     fresh=next((h for h in sorted(status.get('headlines',[]),key=lambda r:r['publishedAt'],reverse=True)
-        if h['topic']=='porter' and stamp(h['publishedAt'])>stamp(data['reviewedAt'])),None)
+        if h['topic']=='porter' and stamp(h['publishedAt'])>stamp(review)),None)
     report=''
     if fresh:
         report=f'<p class="checked"><strong>New since our review</strong> · {e(fresh["source"])} · {instant(fresh["publishedAt"])}<br>{link(fresh["title"],fresh["url"])}</p>'
-    if state=='review':
-        badge='Check for changes'
-        heading='Check the latest Porter flight information'
-        words='The December 14 pilot notice identified December 17 around 7 pm Eastern as the earliest possible start. Check for a new agreement or flight changes before using those dates.'
-    else:
-        badge='Major potential impact'
-        heading='Porter pilots could strike as early as December 17'
-        words='The pilots gave 72 hours’ notice on December 14. The earliest reported start is Thursday, December 17, around <strong>7 pm Eastern</strong>. Porter said it expected no disruption. A deal could still avert a strike.'
     action=f'<a class="cta" href="{"#dates" if detail else "./porter-airlines/#dates"}">Check my dates →</a>'
     more=f'<a href="{"#timeline" if detail else "./porter-airlines/"}">{"Timeline and sources" if detail else "Full Porter update"} →</a>'
-    return f'''<section class="spotlight" data-porterstamp="{data['porterStart']}" data-review="{data['reviewedAt']}" data-state="{state}">
-      <div class="topline"><span class="priority">{badge}</span> <span>Porter Airlines · Pilot notice</span></div>
-      <h2>{heading}</h2><p>{words}</p>{report}
+    badge='Check for changes' if state=='review' else 'Walkout averted'
+    references=' · '.join(link(row[3],row[4]) for row in item['events'][:2])
+    return f'''<section class="spotlight" data-review="{review}" data-state="{state}">
+      <div class="topline"><span class="priority">{badge}</span> <span>Porter Airlines · Pilots</span></div>
+      <h2>{e(item['headline'])}</h2><p>{e(item['summary'])}</p>{report}
       <div class="row actions">{action}{link(*item['link'])}{more}</div>
-      <details><summary>Why this matters for Christmas travel</summary>
-      <p>A pilot walkout could interrupt many flights during a busy week when replacement seats are hard to find. Connections and the journey home matter, even if you leave earlier. This is our assessment of the possible impact. The notice cannot tell you whether your flight is cancelled.</p></details>
-      <p class="checked" id="porter-check">{e(msg)} {link("Pilots’ union","https://poe.alpa.org/conciliation")} · {link("Dec 15 report","https://apnews.com/article/1c9c40021f25c6c32220102799605dd7")}</p>
+      <details><summary>What does this mean for Christmas travel?</summary>
+      <p>{e(item['advice'])} Check your fare conditions before changing a ticket.</p></details>
+      <p class="checked" id="porter-check">Reviewed {instant(review)} · {references}<br>{e(msg)} {link("Pilots’ union",'https://poe.alpa.org/conciliation')}</p>
     </section>'''
 
-def dates(data):
+def dates(data,now):
+    today=now.astimezone(EASTERN).date()
     return f'''<section id="dates" class="card">
-      <p class="label">Porter flights · December 2026 notice</p><h2>Does the timing affect my trip?</h2>
-      <p>Choose each flight’s calendar date. Check the airline for schedule changes even before the possible start.</p>
-      <div class="controls"><label>Departure<input type="date" id="out" value="2026-12-16" required></label>
-      <label>Return (optional)<input type="date" id="back" value="2026-12-20"></label></div>
+      <p class="label">Porter flights · Trip checklist</p><h2>When should I check my flight?</h2>
+      <p>Choose your travel dates for a reminder of what to check on each leg. We use today’s date in Eastern time. Only your airline can confirm your flight.</p>
+      <div class="controls"><label>Departure<input type="date" id="out" value="{today}" required></label>
+      <label>Return (optional)<input type="date" id="back" value="{today+timedelta(days=3)}"></label></div>
       <div class="answers" id="trip" role="status" aria-live="polite"></div>
-      <h3>What time is that near me?</h3><div class="airport"><label>Canadian airport<select id="airport">{options([(k,v+' · '+k[1:]) for k,v,t in data['airports']], 'CYYZ')}</select></label>
-      <p class="local" id="local" aria-live="polite"></p></div>
-      <p class="small">Choose a nearby airport to see the time, whether or not Porter flies there. The <a href="https://nrc.canada.ca/en/node/1325">December 17 local times</a> use the reported 7 pm Eastern threshold (midnight UTC on December 18). Vancouver uses <a href="https://archive.news.gov.bc.ca/releases/news_releases_2024-2028/2026AG0013-000209.htm">BC’s year-round time</a>. Check your own flight with the airline.</p>
+      <h3>Check airport conditions</h3><div class="airport"><label>Canadian airport<select id="airport">{options([(k,v+' · '+k[1:]) for k,v,t in data['airports']], 'CYYZ')}</select></label></div>
       <div class="row" id="pipes"></div>
-      <details><summary>Show all local times</summary><dl class="times">{''.join(f'<div><dt>{e(v)}</dt><dd>{t}</dd></div>' for k,v,t in data['airports'])}</dl></details>
+      <p class="small">Choose a nearby airport to see weather and traffic. Some airports have no Porter flights. Conditions alone cannot tell you if a flight is cancelled.</p>
       </section>'''
+
+def old_window(data):
+    return f'''<details><summary>What did the original December 17 notice mean locally?</summary>
+      <p>The December 16 deal averted this walkout. These historical times convert the approximate 7 pm Eastern threshold from the earlier notice. They do not predict flight changes.</p>
+      <dl class="times">{''.join(f'<div><dt>{e(v)}</dt><dd>{t}</dd></div>' for k,v,t in data['airports'])}</dl>
+      <p class="small"><a href="https://nrc.canada.ca/en/node/1325">Canadian time zones</a> · <a href="https://archive.news.gov.bc.ca/releases/news_releases_2024-2028/2026AG0013-000209.htm">BC’s year-round time</a></p></details>'''
 
 def agenda(data,by,now):
     rows=[]
     for d,k,label in sorted(data['milestones']):
         if date.fromisoformat(d)<now.astimezone(EASTERN).date(): continue
-        if k=="porter" and now>=stamp(data["porterStart"]): continue
         rows.append(f'<li><time datetime="{d}">{day(d)}</time><span><a href="{local(k)}">{e(by[k]["name"])}</a>{e(label)}</span></li>')
     if not rows:return ''
     return f'''<section class="card agenda" id="upcoming"><h2>Dates to watch</h2>
@@ -227,20 +233,20 @@ def detail(k,by,data,status,now):
     main=by[k]
     if k=='porter':
         return f'''{spotlight(data,status,now,True)}
-        {dates(data)}
+        {dates(data,now)}
         <section class="card"><h2>Before you leave for the airport</h2>
         <ol class="steps"><li><strong>Check the operating airline.</strong> Each connection can have a different carrier. Look for “operated by” on your itinerary.</li>
-        <li><strong>Check both flights.</strong> Look at your departure, return and any onward connections. Schedules could change before a walkout.</li>
+        <li><strong>Check both flights.</strong> Look at your departure, return and any onward connections. Check again before heading to the airport.</li>
         <li><strong>Check your contact details.</strong> Confirm the email and phone number in your booking. Read the fare conditions and current airline options before cancelling a ticket yourself.</li></ol>
         <div class="row">{link('Porter travel advisories','https://www.flyporter.com/en-ca/travel-information/travel-alerts-and-advisories')}{link('My bookings','https://www.flyporter.com/en-ca/manage-flights/my-bookings/bookings')}{link('Porter delay FAQ','https://www.flyporter.com/en-ca/customer-service/faq/flight-delays')}</div>
         {reminder()}</section>
-        {news(status,'porter',data['reviewedAt'])}
+        {news(status,'porter',pilot_review(data))}
         <section class="card" id="timeline"><h2>Porter strike timeline</h2><p>There were 26 days between the opening of the pilot vote on November 18 and formal notice on December 14. Select an announcement to read the original source.</p>
-        {source_list(main)}</section>'''+faq([
-          ('Is Porter on strike?', 'At the December 15 review, pilots had served notice and Porter said it expected flights to continue. A notice does not establish that a walkout has started. Check the current airline update above.'),
+        {old_window(data)}{source_list(main)}</section>'''+faq([
+          ('Is Porter on strike?', 'The December 16 tentative agreement averted the threatened pilot walkout. Under the deal announced that day, members would vote on the proposed contract. Use the airline’s flight status page for your booking.'),
           ('Why do some reports say December 14?', 'Earlier union releases described December 14 as a possible date for taking the next step. The pilots served their 72-hour notice that evening, giving December 17 as the earliest reported start.'),
-          ('Does the notice cover my Christmas return flight?', 'The notice gives no end date. You cannot conclude that a particular return flight will change. Save a reminder to recheck it before travelling.'),
-          ('Are Porter flight attendants included?', 'This notice concerns pilots represented by ALPA. The federal register lists Porter flight attendants in a separate file. The pilot notice alone says nothing about action by cabin crew.')])+'''<a class="more" href="../?contract=Porter#calendar">Compare Porter’s two federal bargaining files →</a>'''
+          ('What about my Christmas return flight?', 'Porter said it expected flights to operate as scheduled. Recheck each leg on the day of travel.'),
+          ('Are Porter flight attendants included?', 'The agreement concerns pilots represented by ALPA. The federal register lists Porter flight attendants in a separate file. The pilot notice alone says nothing about action by cabin crew.')])+'''<a class="more" href="../?contract=Porter#calendar">Compare Porter’s two federal bargaining files →</a>'''
     names=GROUPS[k]
     questions={
        'canada-post': [('Is December 16 a Canada Post strike deadline?', 'No. The December 3 update is about a vote on accepting an agreement for postmasters and assistants. It gives no deadline for stopping mail.'),
@@ -258,7 +264,7 @@ def detail(k,by,data,status,now):
     if probe.get('state') in ['changed','unavailable']:
         alert='<p class="noticebox">The latest automated check could not confirm the previous wording. Open the source for updates.</p>'
     if k=='canada-post' and now.astimezone(EASTERN).date()>date(2026,12,16):
-        alert='<p class="noticebox">The announced vote deadline has passed. Check CPAA for the result before relying on the earlier announcement.</p>'
+        alert='<p class="noticebox">The vote deadline has passed. Check CPAA for any new result.</p>'
     return alert+''.join(field(by[i],True) for i in names)+f'''<section class="card"><h2>{heading}</h2><p>{words}</p><div class="row">{''.join(f'<a href="{u}">{l} →</a>' for l,u in links)}</div>{reminder()}</section>'''+news(status,{'federal-public-service':'public-services'}.get(k,k),data['reviewedAt'])+faq(questions[k])
 
 def render_meta(body,route,data,pagekind):
@@ -316,17 +322,15 @@ def publish(stage,template,tool,render):
     verify(data)
     now=datetime.now(timezone.utc)
     by={r['id']:dated_case(r,now) for r in data['records']}
-    if situation(data,status,now)[0]=='review':
-        by['porter']=dict(by['porter'],headline='The December 14 notice named December 17 as the earliest possible start. Check for changes.',
-            stage='Check for updates',impact='Earlier notice · Recheck flights',
-            summary='The earlier notice alone cannot confirm the current status of your flight.')
     review=data['reviewedAt']
     checked=status['checkedAt']
-    timing=f'<div class="timing" data-checked="{e(checked)}"><span>Editorial review · {instant(review)}</span><span id="fresh">Automated source check · {instant(checked)}</span></div>'
-    if now-stamp(review)>timedelta(days=3):
-        timing+='<p class="noticebox">These summaries need a new review. Check the latest dated announcements and operator links for changes.</p>'
     exports(stage,data,status,by)
     for key in [None,*PAGES]:
+        page_review=by.get(key,{}).get('reviewedAt',review)
+        label='Latest case review' if key and page_review!=review else 'General review'
+        timing=f'<div class="timing" data-checked="{e(checked)}"><span>{label} · {instant(page_review)}</span><span id="fresh">Automated source check · {instant(checked)}</span></div>'
+        if now-stamp(page_review)>timedelta(days=3):
+            timing+='<p class="noticebox">Some summaries need a new review. Check the dated announcements and operator links for changes.</p>'
         datasets=[]
         if key:
             slug,name,title,desc=PAGES[key]

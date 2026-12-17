@@ -8,14 +8,26 @@ from build import ROOT,build
 from publish import situation,BASE,PAGES,spotlight,dated_case,tribunal
 class Publication(unittest.TestCase):
     def test_live_review_safeguards(self):
-        d={'reviewedAt':'2026-12-15T07:34:00Z','porterStart':'2026-12-18T00:00:00Z'}
-        now=datetime(2026,12,15,8,tzinfo=timezone.utc)
-        status={'porter':{'state':'notice','checkedAt':'2026-12-15T07:36:00Z'}}
-        self.assertEqual(situation(d,status,now)[0],'notice')
+        d=json.loads((ROOT/'web/data/watch.json').read_text())
+        pilot=next(x for x in d['records'] if x['id']=='porter')
+        pilot['reviewedAt']='2026-12-17T05:45:00Z'
+        now=datetime(2026,12,17,6,tzinfo=timezone.utc)
+        status={'porter':{'state':'tentative','checkedAt':'2026-12-17T05:54:00Z'}}
+        self.assertEqual(situation(d,status,now)[0],'tentative')
         self.assertEqual(situation(d,{},now)[0],'unavailable')
-        for obj in [{'porter':{'state':'changed'}},{'headlines':[{'topic':'porter','publishedAt':'2026-12-15T07:55:00Z'}]}]:
+        for obj in [{'porter':{'state':'changed'}},{'porter':{'state':'notice'}},
+                    {'headlines':[{'topic':'porter','publishedAt':'2026-12-17T05:55:00Z'}]}]:
             self.assertEqual(situation(d,obj,now)[0],'review')
-        self.assertEqual(situation(d,status,datetime(2026,12,18,tzinfo=timezone.utc))[0],'review')
+        self.assertEqual(situation(d,status,datetime(2026,12,22,tzinfo=timezone.utc))[0],'review')
+        for day in (17,18,24):
+            for state in ('unavailable','tentative','changed','notice'):
+                html=spotlight(d,{'porter':{'state':state}},datetime(2026,12,day,tzinfo=timezone.utc))
+                self.assertIn('tentative deal',html)
+                self.assertNotIn('could strike as early',html)
+                self.assertNotIn('data-porterstamp',html)
+        d['milestones'].append(['2026-12-17','porter','Walkout'])
+        from publish import verify
+        with self.assertRaises(ValueError):verify(d)
     def test_public_search_and_new_record(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
@@ -47,7 +59,7 @@ class Publication(unittest.TestCase):
     def test_new_porter_reporting_takes_priority(self):
         watch=json.loads((ROOT/'web/data/watch.json').read_text())
         now=datetime(2026,12,15,10,tzinfo=timezone.utc)
-        watch['reviewedAt']='2026-12-15T07:00:00Z'
+        next(x for x in watch['records'] if x['id']=='porter')['reviewedAt']='2026-12-15T07:00:00Z'
         sample={'topic':'porter','title':'New report & response','source':'Test feed',
                 'publishedAt':'2026-12-15T09:00:00Z','url':'https://example.org/new'}
         html=spotlight(watch,{'headlines':[sample]},now)

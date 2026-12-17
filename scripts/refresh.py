@@ -129,6 +129,12 @@ def marker(key, raw):
         if "porter" not in text or "pilot" not in text:
             raise ValueError("Unexpected pilot page")
         text = re.sub(r"[‐‑–—]", "-", text)
+        # Recognize only a positive, pending deal announcement. Keep the
+        # source alert active for new or conflicting reports.
+        agreed = re.search(r"\bporter(?: airlines)? pilots (?:have )?(?:reach(?:ed)?|announced?) a tentative (?:first )?(?:collective )?agreement\b", text)
+        if (agreed and re.search(r"\b(?:ratification|vote on the (?:tentative )?agreement)\b", text)
+                and not re.search(r"\b(?:ratified|rejected|voted|new strike notice|on strike|strike begins|withdrawn)\b", text)):
+            return "tentative"
         known = re.search(r"porter pilots have served a 72[- ]hour strike notice\b", text)
         changed = re.search(
             r"tentative (?:agreement|deal)|agreement (?:reached|ratified)|"
@@ -144,7 +150,18 @@ def marker(key, raw):
         if "postmasters and assistants association" not in text:
             raise ValueError("Unexpected postmasters page")
         match = "ratification voting deadline has been extended to december 16, 2026"
-        return "deadline" if match in text[:2000] and "ratified" not in text[:2000] else "changed"
+        # The homepage lists updates newest first. A magazine announcement
+        # or extra navigation can shift the ballot notice by thousands of
+        # characters. An older deadline cannot override a newer result.
+        before, found, rest = text.partition(match)
+        if not found:
+            return "changed"
+        ballot = before + match + rest.split("all ballots must be returned", 1)[0]
+        if re.search(r"\b(?:ratified|rejected|approved|accepted|voted|results?|strike notice|"
+                     r"ratification complete|agreement signed|failed to pass|new deadline|ballot count|vote count|voting outcome|vote passes)\b"
+                     r"|\d+(?:[.,]\d+)?\s*%|voting deadline (?:has been|is) extended to (?!december 16, 2026)", ballot):
+            return "changed"
+        return "deadline"
     raise ValueError("Unknown source")
 
 

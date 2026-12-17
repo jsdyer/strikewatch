@@ -1,11 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {dateKey,valid,trip,normalize,matches,ics} from '../web/model.mjs';
-test('Porter threshold is on December 17 Eastern even when UTC has rolled over',()=>{
+test('the date check uses Eastern calendar days, independent of old strike dates',()=>{
  assert.equal(dateKey(new Date('2026-12-18T00:00:00Z')),'2026-12-17');
- assert.deepEqual(trip('2026-12-16','2026-12-20','2026-12-17').legs.map(x=>x.stage),['before','after']);
- assert.equal(trip('2026-12-17','','2026-12-17').legs[0].stage,'same');
- assert.equal(trip('2026-12-17','','2026-12-17',true).legs[0].stage,'review');
+ assert.deepEqual(trip('2026-12-16','2026-12-20','2026-12-17').legs.map(x=>x.stage),['past','upcoming']);
+ const today=trip('2026-12-17','','2026-12-17').legs[0];
+ assert.equal(today.stage,'today');
+ assert.match(today.words,/flight status/);
+ assert.doesNotMatch(today.words,/strike|notice|start/);
+ assert.equal(trip('2026-12-17','','2026-12-18').legs[0].stage,'past');
 });
 test('invalid, empty and reversed days',()=>{
  for(const d of ['','2026-02-29','abc'])assert.ok(trip(d,'','2026-12-17').error);

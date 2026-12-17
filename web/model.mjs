@@ -7,16 +7,15 @@ export function dateKey(when){
 export function valid(d){
   return /^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().startsWith(d);
 }
-export function trip(out,back,boundary,review=false){
-  if(!valid(out)||(back&&!valid(back)))return {error:'Choose a valid departure and, if needed, a return date.'};
+export function trip(out,back,today){
+  if(!valid(today)||!valid(out)||(back&&!valid(back)))return {error:'Choose a valid departure and, if needed, a return date.'};
   if(back&&back<out)return {error:'Choose a return on or after departure.'};
   return {legs:[out,back].filter(Boolean).map((value,i)=>{
-    const stage=review?'review':value<boundary?'before':value===boundary?'same':'after';
+    const stage=value<today?'past':value===today?'today':'upcoming';
     return {value,label:i?'Return':'Departure',stage,words:{
-      before:'Before the earliest reported strike time. Check your flight in case the airline changes its schedule early.',
-      same:'On the day action could start. Compare the departure and any connections with the local times below. Check flight status now.',
-      after:'After the earliest possible start. The notice gives no end date. Check for a deal and verify this flight separately.',
-      review:(value<boundary?'Before the original December 17 window. ':value===boundary?'On the day the notice identified, December 17. ':'After the original December 17 threshold. ')+'Check for a new agreement and confirm this flight with the airline.'
+      past:'This date has passed. Your airline can confirm the history of this flight.',
+      today:'Flying today? Check your flight status and connections before leaving for the airport.',
+      upcoming:'Confirm the contact details on your booking. Check flight status again on '+value+'.'
     }[stage]};
   })};
 }

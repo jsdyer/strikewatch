@@ -55,6 +55,24 @@ class Monitor(unittest.TestCase):
             with self.assertRaises(ValueError):
                 r.marker("porter", raw)
 
+    def test_ballot_notice_can_move_without_hiding_a_new_result(self):
+        header = 'Canadian Postmasters and Assistants Association. ' + 'Magazine correction. ' * 160
+        old = 'Ratification voting deadline has been extended to December 16, 2026. All ballots must be returned.'
+        self.assertEqual(r.marker('postmasters', page(header + old)), 'deadline')
+        for update in ['Members voted to approve the deal.', 'Voting results published.', 'A new deadline.',
+                       'Ratification voting deadline has been extended to December 21, 2026.',
+                       'Vote was rejected.', 'Members ratified the contract.', 'Vote passes with 91% support.']:
+            self.assertEqual(r.marker('postmasters',page(header+update+old)), 'changed')
+        self.assertEqual(r.marker('postmasters', page(header)), 'changed')
+
+    def test_pilot_deal_language_requires_reviewed_agreement_and_a_pending_vote(self):
+        deal = 'Porter pilots reach a tentative agreement. Vote on the agreement.'
+        self.assertEqual(r.marker('porter', page(deal)), 'tentative')
+        for words in ['Porter pilots hope to reach a tentative agreement. Ratification expected.',
+                      deal + ' Agreement rejected.', deal + ' Pilots ratified the contract.',
+                      deal + ' New strike notice.', 'Porter pilots reach a tentative agreement.']:
+            self.assertEqual(r.marker('porter',page(words)), 'changed')
+
     def test_tat_local_dates(self):
         rows = r.tribunal(TAT, NOW)
         self.assertEqual(len(rows), 1)
