@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 258" fill="#142324">
+  <defs>
+    <pattern id="screen" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="2.5" cy="2.5" r="1.2" fill="#142324"/>
+    </pattern>
+    <pattern id="offices" width="13" height="11" patternUnits="userSpaceOnUse">
+      <path d="M1 1h8v6H1z" fill="#ffce48"/>
+    </pattern>
+    <pattern id="panes" width="15" height="10" patternUnits="userSpaceOnUse">
+      <path d="M0 0h11v7H0z" fill="#fff9e5"/>
+    </pattern>
+    <g id="coach">
+      <path d="M0 0h95v39H0z" fill="#fff9e5"/>
+      <path d="M0 7h95v16H0zM0 34h95v5H0z"/>
+      <path d="M0 28h95v4H0z" fill="#08776f"/>
+      <path d="M10 10v10m23-10v10m23-10v10" stroke="#ffce48" stroke-width="17"/>
+      <path d="M72 6h18v32H72z" stroke="#142324" stroke-width="2" fill="#fff9e5"/>
+      <path d="M75 10h12v11H75zm5 11h2v17h-2z"/>
+      <circle cx="18" cy="41" r="6"/><circle cx="79" cy="41" r="6"/>
+    </g>
+  </defs>
+  <circle cx="310" cy="132" r="116" fill="#fff9e5"/>
+  <path d="M8 152h42l32-12h62m-95 18h85m239-95h49l17-7h59m-42 13h45M24 102h55" fill="none" stroke="#fff9e5" stroke-width="4"/>
+  <path d="M7 220v-29h28v-20h32v-15h47v-36h17v14h38v-33h24v53h44v-40h50v-13h71v32h31v-27h29v67h44v-21h27v42h21v26" fill="url(#screen)"/>
+  <!-- Air route and aircraft -->
+  <g transform="translate(117 48) rotate(-15)">
+    <path d="M-88 11H-4M-48 17H-10" fill="none" stroke="#142324" stroke-width="2"/>
+    <path d="M7 4 0-17h8L28 0h37L38-31h14L96 0h29q13 0 19 6 18 9-11 10H88L42 43H28l29-28-31-1L9 21H0l14-10Z"/>
+    <path d="M46 6h77" stroke="#fff9e5" stroke-width="3" stroke-dasharray="4 3"/>
+    <path d="M127 5h10l5 3h-13z" fill="#fff9e5"/>
+  </g>
+  <!-- Civic tower and adjacent offices -->
+  <path d="M74 165h64v50H74zM88 154h42v15H88z" fill="#09776e"/>
+  <path d="M83 167h48v43H83z" fill="url(#panes)"/>
+  <path d="M131 125h40v90h-40zm5-5 15-44 15 44zm14-59h2v24h-2z"/>
+  <path d="M129 120h44v5h-44zm8 50h4v31h-4zm12 0h4v31h-4zm12 0h4v31h-4z" fill="#fff9e5"/>
+  <circle cx="151" cy="145" r="14" fill="#ffce48"/>
+  <path d="M151 134v11l7 5" stroke="#142324" stroke-width="3" fill="none"/>
+  <path d="M175 155h49v60h-49zM187 126h20v30h-20zM197 112h4v20h-4z"/>
+  <path d="M180 159h39v44h-39z" fill="url(#offices)"/>
+  <path d="M220 100h20V88h34v99h-54z" fill="#08776f"/>
+  <path d="M228 107h42v67h-42z" fill="url(#panes)"/>
+  <path d="M258 136h60v71h-60zm20-13h26v17h-26z"/>
+  <path d="M266 143h45v56h-45z" fill="url(#offices)"/>
+  <!-- Port crane and freight -->
+  <g stroke="#142324" fill="none">
+    <path d="M301 95h198M352 93v105m-22 1 22-85 28 85" stroke-width="7"/>
+    <path d="m304 90 48-57 138 58m-185-2h183l-11-8H311Zm47-60v64l39-11m53 13v51m13-51v51M346 55l12 8-12 7 12 9-12 8" stroke-width="2.4"/>
+  </g>
+  <path d="M310 99h28v12h-28zm53 0h17v13h-17zm58 45h61v25h-61z"/>
+  <path d="M427 150h50v13h-50z" fill="#08776f"/>
+  <path d="M430 150v13m8-13v13m8-13v13m8-13v13m8-13v13m8-13v13" stroke="#fff9e5" stroke-width="2"/>
+  <path d="M344 183h83v30h-83zm95 1h54v32h-54z" fill="#08776f"/>
+  <path d="M316 217v-11h194l-22 31h-159Z"/>
+  <path d="M397 200h96" stroke="#fff9e5" stroke-width="4" stroke-dasharray="8 5"/>
+  <!-- Electric train on an elevated track -->
+  <path d="M0 229h402l-9-20-31-23-34-6H40l-20 8h280v38H0z"/>
+  <path d="M73 181h238l11 7H35z"/>
+  <path d="M200 181l-28-13 10-6h42" fill="none" stroke="#142324" stroke-width="4"/>
+  <use href="#coach" x="54" y="187"/>
+  <use href="#coach" x="153" y="187"/>
+  <use href="#coach" x="252" y="187"/>
+  <path d="M350 187q21 1 44 32l1 4h-45z" fill="#fff9e5"/>
+  <path d="M350 194h19l15 16h-34zm0 26h45v7h-45z"/>
+  <path d="M350 215h39v3h-39z" fill="#08776f"/>
+  <path d="M0 194h54m-30 7h30m-44 8h44m-30 12h30" stroke="#142324" stroke-width="3"/>
+  <path d="M20 232h490v7H20zm26 11h464v15H46z"/>
+  <path d="M55 253h449" stroke="#ffce48" stroke-width="6" stroke-dasharray="25 5"/>
+</svg>

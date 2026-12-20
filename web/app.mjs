@@ -4,7 +4,9 @@ function node(tag,text){const t=document.createElement(tag);if(text)t.textConten
 function jump(){
   const part=location.hash.slice(1);
   const entry=id(part);
+  if(part==='services')id('updates').open=true;
   if(!entry?.hasAttribute('data-item'))return;
+  id('updates').open=true;
   if(entry.hidden)id('reset').click();
   entry.open=true;
   entry.scrollIntoView({block:'start'});
@@ -30,11 +32,40 @@ function filter({list,fields,outputs,reset,attrs,count,more}){
   if(more)id(more).onclick=()=>{limit+=24;render()};
   render();
 }
+function setupDirectory(){
+  const updates=id('updates');
+  const expand=id('expand');
+  const visible=()=>[...id('list').querySelectorAll('[data-item]:not([hidden])')];
+  function updateButton(){
+    const rows=visible();
+    expand.hidden=rows.length===0;
+    expand.textContent=rows.every(row=>row.open)?'Collapse all':'Expand all';
+  }
+  function reveal(){
+    updates.open=true;
+    updateButton();
+  }
+  expand.addEventListener('click',()=>{
+    const rows=visible();
+    const open=rows.some(row=>!row.open);
+    for(const row of rows)row.open=open;
+    updateButton();
+  });
+  id('list').addEventListener('toggle',updateButton,true);
+  // Keep all server-rendered entries reachable without scripts.
+  const fields=['query','sector','kind'].map(id);
+  updates.open=fields.some(field=>field.value);
+  for(const field of fields)field.addEventListener('input',reveal);
+  id('reset').addEventListener('click',reveal);
+  document.querySelector('.topics a[href$="#services"]').addEventListener('click',reveal);
+  updateButton();
+}
 if(id('query')){
   const params=new URLSearchParams(location.search);
   id('employer').value=(params.get('contract')||'').slice(0,100);
   filter({list:'[data-item]',fields:['query','sector','kind'],attrs:['sector','stage'],count:'count',outputs:['update','updates'],reset:'reset'});
   filter({list:'[data-contract]',fields:['employer','year','type'],attrs:['year','type'],count:'matches',outputs:['record','records'],reset:'clear',more:'load'});
+  setupDirectory();
   window.addEventListener('hashchange',jump);
   jump();
 }

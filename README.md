@@ -6,6 +6,8 @@
 See what the Porter Airlines pilots’ tentative agreement means for your trip, choose departure and return dates and check each flight with the airline. Look up Canada Post, transit and public services by name or region. The impact label describes what could change for customers. The separate labour stage tells you whether a vote, notice, service change or settlement has been announced. Use the contract calendar to look further ahead. Expiry alone does not schedule a strike. Open Strike history to see which services stopped during past Canadian strikes, how they resumed and what changed afterward. In the Bargaining Ledger, look up a wage settlement by employer or job. Compare the previous expiry when verified and open Wage Window with the same inflation dates.
 <!-- /coolcode:guide -->
 
+The service directory opens when you search, change a filter, or select the update count. [All services](https://coolcode.ca/strikewatch/#services) opens it directly. Expand all opens only the displayed matches. A link to a specific update reveals that entry even when a previous filter would hide it.
+
 ## Expand or customize
 
 - Edit `web/data/watch.json` for reviewed cases. Keep distinct groups separate, use stable IDs, date and link every event, and explain the practical consequence. A major seasonal impact is independent of how likely a walkout is. Add dated milestones separately. Set `recheckAfter` to a date (YYYY-MM-DD) for a dated case that must move to earlier updates once the day ends in Eastern time. Use a record’s own `reviewedAt` (UTC) for a targeted update. Advance the general `reviewedAt` only after reviewing the whole list.

@@ -172,14 +172,16 @@ def agenda(data,by,now):
 
 def directory(by):
     sectors=sorted(set(r['category'] for r in by.values()))
-    return f'''<section id="services" class="card directory"><h2>Find a Canadian service</h2>
-    <p>Search by employer, province or union. Open a result for affected workers, practical steps and dated sources.</p>
+    return f'''<section id="services" class="card directory">
+    <div class="directory-title"><h2>Find a Canadian service</h2><button class="plain" id="reset">Clear filters</button></div>
     <div class="controls"><label>Service or location<input type="search" autocomplete="off" id="query" placeholder="Try Toronto, rail or PSAC"></label>
     <label>Sector<select id="sector"><option value="">All sectors</option>{options((v,v) for v in sectors)}</select></label>
     <label>Labour stage<select id="kind"><option value="">All stages</option>{options(STAGES.items())}</select></label></div>
-    <div class="between"><span id="count" class="note" role="status">{len(by)} updates</span><button class="plain" id="reset">Clear filters</button></div>
+    <details id="updates" open><summary><span id="count" role="status">{len(by)} updates</span></summary>
+    <div class="list-tools"><p>Search by employer, province or union. Open a result for affected workers, practical steps and dated sources.</p>
+    <button id="expand" aria-controls="list" hidden>Expand all</button></div>
     <div id="list">{''.join(field(r) for r in by.values())}</div>
-    <p id="empty" hidden>No reviewed entry matches. Try a shorter name, clear the filters or <a href="#calendar">check the contract calendar</a>. Missing entries do not establish normal service.</p></section>'''
+    <p id="empty" hidden>No reviewed entry matches. Try a shorter name, clear the filters or <a href="#calendar">check the contract calendar</a>. Missing entries do not establish normal service.</p></details></section>'''
 
 def calendar(table,status):
     edition=day(table['asOf'])
@@ -357,8 +359,8 @@ def publish(stage,template,tool,render):
             raw=template
             preset=tool
             lead='Check upcoming Canadian strikes, votes and service changes before you travel, mail a parcel or make an appointment.'
-            body=timing+'<div class="leadgrid">'+spotlight(data,status,now)+agenda(data,by,now)+'</div>'
-            body+=directory(by)+tribunal(status)+news(status,None,review)+calendar(table,status)
+            body=timing+directory(by)+'<div class="leadgrid">'+spotlight(data,status,now)+agenda(data,by,now)+'</div>'
+            body+=tribunal(status)+news(status,None,review)+calendar(table,status)
             body+='<p><a href="./history/#bargaining">What did workers negotiate? Look up wage settlements in the Bargaining Ledger →</a></p>'
             body+='''<section class="card" id="method"><h2>How to read Strike Watch</h2>
             <p><strong>Impact asks what could happen to people who rely on a service.</strong> We consider the number of routes or locations involved, how soon action could start, the time of year and how hard it would be to find another option. A local transit shutdown can be major for a commuter. Impact labels are editorial judgments, never probabilities.</p>

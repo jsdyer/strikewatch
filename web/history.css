@@ -2,7 +2,7 @@
 .history-lead{margin-top:22px;display:grid;grid-template-columns:1.27fr 1fr;gap:18px}
 .history-lead>*{min-width:0}
 .history-lead h2{font-size:clamp(1.42rem,2.35vw,1.95rem)}
-.recovery{color:white;background:linear-gradient(145deg,#103958,#0c3046 65%,#0b4650);padding:clamp(18px,2.25vw,30px);border-radius:15px}
+.recovery{color:white;background:var(--ink);padding:clamp(18px,2.25vw,30px);border-radius:5px}
 .recovery .label{color:var(--aqua);margin-bottom:10px}
 .recovery h2{max-width:24ch}
 .recovery h2+p{margin-top:12px;color:#e0eef6;max-width:60ch}
@@ -108,7 +108,7 @@
 #deal-dates dl{display:grid;grid-template-columns:1fr auto;gap:5px 12px;font-size:.95rem;border-block:1px solid var(--line);margin:18px 0;padding:13px 0}
 #deal-dates dd{font-weight:680;text-align:right;font-variant-numeric:tabular-nums}
 #deal-timing{font-weight:730;color:var(--sea);font-size:1.09rem}
-.deal-pay{background:linear-gradient(126deg,#0b2942,#124759);color:#fff}
+.deal-pay{background:var(--ink);color:#fff}
 .deal-pay .note{color:#d2e5ed}
 .deal-pay a{color:var(--aqua);font-weight:650}
 #deal-annual{color:var(--orange);font-size:1.45rem}
