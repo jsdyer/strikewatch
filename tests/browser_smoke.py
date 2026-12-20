@@ -29,6 +29,7 @@ def check():
             assert 'Strike Watch Canada'==p.inner_text('h1')
             clean()
             p.screenshot(path=shots/f'home-{w}.png')
+            assert p.locator('#services ~ [data-coolcode-commitments]').count() == 1
             assert not p.is_visible('#list')
             p.locator('#updates > summary').press('Enter')
             assert p.is_visible('#list')

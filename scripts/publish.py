@@ -356,10 +356,13 @@ def publish(stage,template,tool,render):
         else:
             route=''
             base='./'
-            raw=template
+            # The site places the rotating example beside its commitments.
+            # Keep the service search before both on the directory page.
+            raw=template.replace('{{COMMITMENTS}}', '')
             preset=tool
             lead='Check upcoming Canadian strikes, votes and service changes before you travel, mail a parcel or make an appointment.'
             body=timing+directory(by)+'<div class="leadgrid">'+spotlight(data,status,now)+agenda(data,by,now)+'</div>'
+            body+='{{COMMITMENTS}}'
             body+=tribunal(status)+news(status,None,review)+calendar(table,status)
             body+='<p><a href="./history/#bargaining">What did workers negotiate? Look up wage settlements in the Bargaining Ledger →</a></p>'
             body+='''<section class="card" id="method"><h2>How to read Strike Watch</h2>
