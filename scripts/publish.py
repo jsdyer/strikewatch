@@ -8,6 +8,7 @@ from html import escape as e
 import json
 from history_view import render_history
 from bargaining import render_ledger
+from refresh import CHECKS
 import re
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
@@ -138,7 +139,7 @@ def spotlight(data,status,now,detail=False):
       <div class="row actions">{action}{link(*item['link'])}{more}</div>
       <details><summary>What does this mean for Christmas travel?</summary>
       <p>{e(item['advice'])} Check your fare conditions before changing a ticket.</p></details>
-      <p class="checked" id="porter-check">Reviewed {instant(review)} · {references}<br>{e(msg)} {link("Pilots’ union",'https://poe.alpa.org/conciliation')}</p>
+      <p class="checked" id="porter-check">Reviewed {instant(review)} · {references}<br>{e(msg)} {link("Pilots’ union",CHECKS['porter'])}</p>
     </section>'''
 
 def dates(data,now):

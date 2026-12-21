@@ -1,6 +1,7 @@
 """Local coverage of monitoring, deliberately independent of the network."""
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from urllib.error import HTTPError
 import sys
 import unittest
 from unittest.mock import Mock, patch
@@ -18,6 +19,10 @@ du 16 décembre 2026 à 0 h 01 au 8 janvier 2027 à 0 h. Le TAT juge suffisants 
 <li>1111111 : Union c. Fermée. Avis de grève à durée déterminée du 20 novembre 2026 à 0 h 01 au 30 novembre 2026 à 23 h 59.</li>
 </ul></html>"""
 PORTER = "Global News"
+TA1 = """<h5>Welcome to ALPA,<br>Porter Pilots!</h5>
+<h1>Tentative Agreement Reached!&nbsp;</h1>
+<p>Your negotiators have delivered. Watch the video and access TA resources below.</p>
+<a href="/contract-2026">TA1 Information</a>"""
 CPAA = """<h2>Member update</h2><p>December 17<sup>th</sup> 2026</p>
 <p>CPAA members ratify new two-year collective agreement</p>
 <p>Canadian Postmasters and Assistants Association reports 92% of votes received
@@ -104,6 +109,41 @@ class Monitor(unittest.TestCase):
             r.tribunal(TAT.replace("16 décembre", "32 décembre"), NOW)
         with self.assertRaises(ValueError):
             r.tribunal(page("Notices"), NOW)
+
+    def test_pilot_homepage_requires_the_specific_ta1_banner(self):
+        self.assertEqual(r.CHECKS["porter"], "https://poe.alpa.org/")
+        self.assertEqual(r.marker("porter", page(TA1)), "tentative")
+        for body in (TA1.replace("Tentative", "No tentative"), TA1.replace("TA1", "TA2"),
+                     TA1.replace("Welcome to ALPA,", "Welcome to another council,"),
+                     TA1.replace("Tentative Agreement Reached!", "Previous agreement"),
+                     TA1 + " Ratification results", TA1 + " Pilots rejected TA1",
+                     TA1 + " New strike notice", TA1 + " Contract ratified",
+                     "Porter pilots <script>" + TA1 + "</script>"):
+            with self.subTest(body=body):
+                self.assertEqual(r.marker("porter", page(body)), "changed")
+
+    def test_source_denial_is_explicit_and_never_carries_a_different_urls_check(self):
+        def denied(url):
+            if url == r.CHECKS["porter"]:
+                raise HTTPError(url, 403, "private response", {}, None)
+            return fixture(url)
+        old = {"porter": {"url":"https://poe.alpa.org/conciliation", "lastVerifiedAt":r.iso(NOW)}}
+        with patch("sys.stderr") as stderr:
+            blocked = r.live(NOW + timedelta(hours=1), old, denied)
+            self.assertIn("HTTP 403", str(stderr.mock_calls))
+            self.assertNotIn("private response", str(stderr.mock_calls))
+        self.assertEqual(blocked["porter"]["state"], "unavailable")
+        self.assertEqual(blocked["porter"]["httpStatus"], 403)
+        self.assertIsNone(blocked["porter"]["lastVerifiedAt"])
+        self.assertNotIn("private response", str(blocked))
+        self.assertNotIn("httpStatus", blocked["westjet"])
+        fresh = r.live(NOW + timedelta(hours=2), blocked,
+                       lambda url: page(TA1) if url == r.CHECKS["porter"] else fixture(url))
+        self.assertEqual(fresh["porter"]["state"], "tentative")
+        self.assertNotIn("httpStatus", fresh["porter"])
+        with patch("sys.stderr"):
+            failed = r.live(NOW + timedelta(hours=3), fresh, denied)
+        self.assertEqual(failed["porter"]["lastVerifiedAt"], fresh["checkedAt"])
 
     def test_rss_current_matching_publisher_only(self):
         raw = feed(item(), item("Porter pilots still in talks", "old", 12),

@@ -23,6 +23,8 @@ class Publication(unittest.TestCase):
             for state in ('unavailable','tentative','changed','notice'):
                 html=spotlight(d,{'porter':{'state':state}},datetime(2026,12,day,tzinfo=timezone.utc))
                 self.assertIn('tentative deal',html)
+                self.assertIn('href="https://poe.alpa.org/"',html)
+                self.assertNotIn('/conciliation',html)
                 self.assertNotIn('could strike as early',html)
                 self.assertNotIn('data-porterstamp',html)
         d['milestones'].append(['2026-12-17','porter','Walkout'])

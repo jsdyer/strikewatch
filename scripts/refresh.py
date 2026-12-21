@@ -7,6 +7,7 @@ from html import unescape
 from html.parser import HTMLParser
 from http.client import HTTPException
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree as ET
@@ -24,7 +25,7 @@ DATA = ROOT / "web/data"
 SITE = "https://coolcode.ca/strikewatch/data/"
 EASTERN = ZoneInfo("America/Toronto")
 CHECKS = {
-    "porter": "https://poe.alpa.org/conciliation",
+    "porter": "https://poe.alpa.org/",
     "westjet": "https://westjetpilots.com/",
     "postmasters": "https://cpaa-acmpa.ca/wp/",
     "quebec": "https://www.tat.gouv.qc.ca/services-essentiels/dossiers-en-cours-danalyse",
@@ -69,13 +70,20 @@ def fetch(url):
         return payload.decode("utf-8-sig")
 
 
-def attempt(label, fn, *args):
+def attempt(label, fn, *args, http_errors=None):
     """A source failure must be explicit without masking other publishers."""
     try:
         return fn(*args)
     except (ValueError, HTTPException, OSError, TypeError, KeyError, AttributeError, ET.ParseError,
             subprocess.SubprocessError, OverflowError, IndexError) as exc:
-        print(f"{label} unavailable ({type(exc).__name__})", file=sys.stderr)
+        # Keep only the numeric HTTP code. A response body, reason or
+        # redirect URL can include provider text that must not be published.
+        reason = type(exc).__name__
+        if isinstance(exc, HTTPError) and type(exc.code) is int and 400 <= exc.code <= 599:
+            reason = f"HTTP {exc.code}"
+            if http_errors is not None:
+                http_errors[label] = exc.code
+        print(f"{label} unavailable ({reason})", file=sys.stderr)
         return None
 
 
@@ -124,7 +132,8 @@ def visible(raw):
 
 def marker(key, raw):
     """Only positively identify the specific reviewed statement. Never guess replacements."""
-    text = " ".join(visible(raw).lower().split())
+    body = visible(raw).lower()
+    text = " ".join(body.split())
     if key == "porter":
         if "porter" not in text or "pilot" not in text:
             raise ValueError("Unexpected pilot page")
@@ -132,8 +141,16 @@ def marker(key, raw):
         # Recognize only a positive, pending deal announcement. Keep the
         # source alert active for new or conflicting reports.
         agreed = re.search(r"\bporter(?: airlines)? pilots (?:have )?(?:reach(?:ed)?|announced?) a tentative (?:first )?(?:collective )?agreement\b", text)
-        if (agreed and re.search(r"\b(?:ratification|vote on the (?:tentative )?agreement)\b", text)
-                and not re.search(r"\b(?:ratified|rejected|voted|new strike notice|on strike|strike begins|withdrawn)\b", text)):
+        pending = agreed and re.search(r"\b(?:ratification|vote on the (?:tentative )?agreement)\b", text)
+        # The public council page now posts the TA1 banner. A link to old
+        # TA1 materials alone cannot confirm that the announcement is current.
+        banner = ("welcome to alpa, porter pilots" in text and
+                  re.search(r"^\s*tentative\s+agreement\s+reached\s*!\s*your\s+negotiators\s+have\s+delivered\."
+                            r"\s*watch\s+the\s+video\s+and\s+access\s+ta\s+resources\s+below\.\s*ta1\s+information\b",
+                            body, re.MULTILINE))
+        conflict = re.search(r"\b(?:ratified|rejected|voted|strike notice|on strike|strike begins|withdrawn|"
+                             r"vote results?|ratification results?|ta2|rescinded|voting closed)\b", text)
+        if (pending or banner) and not conflict:
             return "tentative"
         known = re.search(r"porter pilots have served a 72[- ]hour strike notice\b", text)
         changed = re.search(
@@ -306,6 +323,7 @@ def live(now, previous, fetcher=fetch):
     stamp = iso(now)
     result = {"checkedAt": stamp, "feeds": [], "headlines": []}
     inputs = {**CHECKS, **FEEDS}
+    http_errors = {}
 
     def check(key):
         raw = fetcher(inputs[key])
@@ -316,7 +334,7 @@ def live(now, previous, fetcher=fetch):
         return rss(key, raw, now)
 
     with ThreadPoolExecutor(max_workers=5) as pool:
-        signals = dict(zip(inputs, pool.map(lambda k: attempt(k, check, k), inputs)))
+        signals = dict(zip(inputs, pool.map(lambda k: attempt(k, check, k, http_errors=http_errors), inputs)))
     for key, url in CHECKS.items():
         signal = signals[key]
         old = previous.get(key, {})
@@ -325,8 +343,12 @@ def live(now, previous, fetcher=fetch):
                                asOf=stamp if signal is not None else old.get("asOf"),
                                notices=signal if signal is not None else prior_notices(old, now))
         else:
+            # A previous URL's verification cannot vouch for a new source.
+            last = old.get("lastVerifiedAt") if old.get("url") == url else None
             result[key] = dict(url=url, checkedAt=stamp, state=signal or "unavailable",
-                               lastVerifiedAt=stamp if signal and signal != "changed" else old.get("lastVerifiedAt"))
+                               lastVerifiedAt=stamp if signal and signal != "changed" else last)
+            if key in http_errors:
+                result[key]["httpStatus"] = http_errors[key]
 
     for source, url in FEEDS.items():
         signal = signals[source]
