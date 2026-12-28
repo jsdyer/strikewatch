@@ -122,6 +122,10 @@ def situation(data,status,now):
 
 def spotlight(data,status,now,detail=False):
     state,msg=situation(data,status,now)
+    probe=status.get('porter',{})
+    if probe.get('state')=='unavailable' and probe.get('httpStatus')==403:
+        blocked='The union site declined the automated check. The December 16 statements do not confirm a vote result.'
+        msg=blocked if state=='unavailable' else blocked+' '+msg
     item=next(r for r in data['records'] if r['id']=='porter')
     review=pilot_review(data)
     fresh=next((h for h in sorted(status.get('headlines',[]),key=lambda r:r['publishedAt'],reverse=True)
@@ -131,13 +135,13 @@ def spotlight(data,status,now,detail=False):
         report=f'<p class="checked"><strong>New since our review</strong> · {e(fresh["source"])} · {instant(fresh["publishedAt"])}<br>{link(fresh["title"],fresh["url"])}</p>'
     action=f'<a class="cta" href="{"#dates" if detail else "./porter-airlines/#dates"}">Check my dates →</a>'
     more=f'<a href="{"#timeline" if detail else "./porter-airlines/"}">{"Timeline and sources" if detail else "Full Porter update"} →</a>'
-    badge='Check for changes' if state=='review' else 'Walkout averted'
+    badge='Walkout averted' if state=='tentative' else 'Check for changes'
     references=' · '.join(link(row[3],row[4]) for row in item['events'][:2])
     return f'''<section class="spotlight" data-review="{review}" data-state="{state}">
       <div class="topline"><span class="priority">{badge}</span> <span>Porter Airlines · Pilots</span></div>
       <h2>{e(item['headline'])}</h2><p>{e(item['summary'])}</p>{report}
       <div class="row actions">{action}{link(*item['link'])}{more}</div>
-      <details><summary>What does this mean for Christmas travel?</summary>
+      <details><summary>What should I check before travelling?</summary>
       <p>{e(item['advice'])} Check your fare conditions before changing a ticket.</p></details>
       <p class="checked" id="porter-check">Reviewed {instant(review)} · {references}<br>{e(msg)} {link("Pilots’ union",CHECKS['porter'])}</p>
     </section>'''

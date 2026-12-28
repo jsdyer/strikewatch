@@ -30,6 +30,21 @@ class Publication(unittest.TestCase):
         d['milestones'].append(['2026-12-17','porter','Walkout'])
         from publish import verify
         with self.assertRaises(ValueError):verify(d)
+    def test_refused_live_check_keeps_dated_official_references_and_review_warning(self):
+        watch=json.loads((ROOT/'web/data/watch.json').read_text())
+        status={'porter':{'state':'unavailable','httpStatus':403,'checkedAt':'2026-12-28T11:52:22Z'}}
+        for day in (17,28):
+            html=spotlight(watch,status,datetime(2026,12,day,12,tzinfo=timezone.utc))
+            self.assertIn('union site declined',html)
+            self.assertIn('Check for changes',html)
+            self.assertIn('www.flyporter.com/en-ca/about-porter/media-centre/news-details',html)
+            self.assertIn('www.alpa.org/press-room/2026/12/porter-pilots',html)
+            self.assertIn('https://poe.alpa.org/',html)
+            self.assertNotIn('Union announcement checked',html)
+            self.assertNotIn('Walkout averted',html)
+        status['porter']['httpStatus']=503
+        self.assertNotIn('declined',spotlight(watch,status,datetime(2026,12,28,tzinfo=timezone.utc)))
+
     def test_public_search_and_new_record(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
